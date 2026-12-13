@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "canonicalIDA": {
+    "repository": "https://github.com/larsbx/usul-al-fiqh-deontic-circuits.git",
+    "revision": "6df5be0b5d12bd36a0696a9052fc90b9b08e28e9",
+    "leanSubdirectory": "formal/lean",
+    "leanToolchain": "leanprover/lean4:v4.34.1",
+    "packageName": "usul",
+    "modules": [
+      "Usul.IDA",
+      "Usul.Typing.IDAJudgment",
+      "Usul.Typing.IDAAdmission",
+      "Usul.Typing.IDADerivation"
+    ],
+    "corpusRegistry": "corpus/registry.json",
+    "corpusLock": "corpus/lock.json"
+  },
+  "purpose": "Canonical reference pin; not a claim that this scaffold has compiled Lean code against the pin.",
+  "sharedKernel": {
+    "repository": "https://github.com/larsbx/hanbali-formal-kernel.git",
+    "revision": "e3ab076964f3ce3f98ce5a7fe93c9cf5b276e09e",
+    "leanModule": "HanbaliFormalKernel"
+  }
+}
