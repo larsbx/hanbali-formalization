@@ -2,6 +2,10 @@
 
 A coordination and research programme for **source-grounded, finite and mechanically checked models** of Hanbali legal sciences. It is not a new authority for issuing rulings. The mathematical object is an explicit interpretation profile, together with its evidence and open obligations.
 
+## Continuity with the existing programme
+
+The established Usul–Fiqh–Deontic Circuits project owns the core research and its existing worklists. See the [upstream continuity register](docs/upstream-continuity.md) for the source-pinned correspondence of every new repository to the existing tracks, proof claims, and remaining obligations. These repositories are companion specializations, not a restarted or competing research programme.
+
 ## Architecture
 
 | Layer | Repository | Responsibility |
