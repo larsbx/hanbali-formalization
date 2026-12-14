@@ -1,6 +1,6 @@
 # Autonomous construction until Alpha
 
-The entire development cycle is automated; final product and output authentication
+The full development cycle is intended to run unattended; final product and output authentication
 is deferred to Alpha. The pre-Alpha pipeline is deliberately **provisional**:
 it can build usable models, produce formal proofs and run independent checks
 without asserting that a human has authenticated their historical or juristic
@@ -29,8 +29,7 @@ python3 scripts/plan_alpha.py --out build/alpha
 ```
 
 This deterministically emits an automation plan and current Alpha handoff packet.
-It does **not** execute document extraction, theorem discovery, or a remote worker;
-those are individual worker assignments described in the emitted plan.
+This plan-only command does **not** execute document extraction, theorem discovery, or a remote worker; those are individual worker assignments described in the emitted plan. The initial source-input worker below is executable; remaining stages use the same worker report contract.
 
 Workers submit a report JSON with the plan digest and one row per completed,
 partial or failed job. Each report is tied to its artifact bytes, revision
@@ -82,8 +81,26 @@ the state becomes candidate-assembled-awaiting-alpha-authentication. This is a
 full school, or permission to publish. The packet binds all artifact and
 prerequisite digests and includes the consolidated human-review docket. Every
 state sets releaseAuthorized to false; final authorization and authentication
-must be performed outside this planner by the authorized reviewer of the exact
+are tracked in the [single Alpha release issue](https://github.com/larsbx/hanbali-formalization/issues/2) and must be performed outside this planner by the authorized reviewer of the exact
 frozen package and outputs. A partial package may be rejected or narrowed.
+
+## Automated initial acquisition worker
+
+The CI workflow checks out the exact pinned canonical IDA revision (not a floating
+branch), verifies every referenced Git blob against the lock, hashes the actual
+bytes, and emits a partial source-input artifact for each of the eleven tracks:
+
+```sh
+python3 scripts/acquire_seed_inputs.py --checkout /path/to/pinned/upstream \
+  --worker-revision "$(git rev-parse HEAD)" --out build/alpha/acquired
+```
+
+This worker records byte identity without redistributing third-party primary-text
+bytes or authenticating their underlying historical provenance. It emits the
+actual worker reports and then replans: the eleven extraction jobs become ready
+without human authentication. The remaining automated stages are explicit worker
+assignments; this initial implementation is not a complete autonomous proof or
+historical-source extraction engine.
 
 ## Checks
 

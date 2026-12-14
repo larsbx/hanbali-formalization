@@ -5,12 +5,37 @@ permissions:
 jobs:
   registry:
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - run: python3 scripts/check_research_tracks.py
       - run: python3 -m unittest discover -s tests -p 'test_*.py' -v
       - name: Generate provisional automation queue and Alpha handoff
-        run: python3 scripts/plan_alpha.py --out build/alpha
+        run: python3 scripts/plan_alpha.py --out build/alpha/initial
+      - name: Read exact canonical revision
+        id: pins
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          pin = json.loads(Path("research-tracks.json").read_text())["upstream"]["revision"]
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write("revision=" + pin + "\n")
+          PY
+      - name: Obtain exact canonical Git source objects
+        uses: actions/checkout@v4
+        with:
+          repository: larsbx/usul-al-fiqh-deontic-circuits
+          ref: ${{ steps.pins.outputs.revision }}
+          path: build/canonical-upstream
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Acquire source-input artifacts and replan
+        run: |
+          python3 scripts/acquire_seed_inputs.py --checkout build/canonical-upstream \
+            --worker-revision "$(git rev-parse HEAD)" --out build/alpha/acquired
       - uses: actions/upload-artifact@v4
         with:
           name: pre-alpha-automation-plan
