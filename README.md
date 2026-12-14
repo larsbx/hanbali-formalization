@@ -8,6 +8,10 @@ The established Usul–Fiqh–Deontic Circuits project owns the core research an
 
 The [first-milestone execution scaffold](docs/first-milestones.md) connects each specialist repository to a concrete issue, pinned reuse inputs, research prerequisites and acceptance controls. It records verification separately from source correspondence.
 
+## Automation-first development
+
+All pre-Alpha research, construction, proof search, replay and integration are automated. Unresolved source or interpretation questions are retained in a deferred docket; final human authentication of the frozen product and its outputs occurs only at the Alpha release gate. See the [automation contract](docs/alpha-automation.md).
+
 ## Architecture
 
 | Layer | Repository | Responsibility |

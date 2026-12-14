@@ -8,4 +8,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 scripts/check_research_tracks.py
-      - run: python3 -m unittest discover -s tests -p test_research_tracks.py -v
+      - run: python3 -m unittest discover -s tests -p 'test_*.py' -v
+      - name: Generate provisional automation queue and Alpha handoff
+        run: python3 scripts/plan_alpha.py --out build/alpha
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pre-alpha-automation-plan
+          path: build/alpha

@@ -22,7 +22,7 @@ The [machine-readable register](../research-tracks.json) records the exact exist
 
 Eight Lean-bearing seed workflows failed before compilation (missing Lake manifest). The repair migrates to explicit cold Lake builds and strict rechecks; 44 named local proof endpoints have been replayed from exact seed source blobs against local copies of pinned dependencies. The new hosted gates check dependency Git revisions and axiom receipts at the PR head. Their outcomes remain pending in this snapshot; never substitute the local result for a clean remote build. Three structural seed workflows already succeeded. The IDA façade succeeded independently and is not changed.
 
-The source references are exact upstream path/blob identities, not an appraisal of source passages, nor claims that the upstream theorem set is all checked. Every new milestone is still proposed. Before promoting a milestone, record the declared finite scope, exact proof/replay receipts, independent controls, reviewed source-to-model mapping, and all remaining assumptions separately, as required by the [protocol](protocol.md).
+The source references are exact upstream path/blob identities, not an appraisal of source passages, nor claims that the upstream theorem set is all checked. Every new milestone is still proposed. For machine-check status, record the declared finite scope, exact proof/replay receipts, independent controls and provisional source-to-model mappings. Human assessment of those mappings and all unresolved source/research obligations is deferred to a single consolidated Alpha authentication docket, as required by the [automation-first protocol](protocol.md).
 
 ## Reproduction
 
