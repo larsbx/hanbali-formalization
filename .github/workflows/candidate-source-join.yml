@@ -1,0 +1,58 @@
+name: Candidate source join
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  join:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: larsbx/usul-al-fiqh-deontic-circuits
+          ref: 6df5be0b5d12bd36a0696a9052fc90b9b08e28e9
+          path: build/inputs/upstream
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: larsbx/hanbali-textual-corpus
+          ref: da9a0ca9124a580173820e885ed1a03465b34889
+          path: build/inputs/corpus
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: larsbx/hanbali-juristic-ontology
+          ref: 352c3fd3ce7228bc257f8a22c3154d69800f66b3
+          path: build/inputs/ontology
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Reproduce exact provisional worker indexes
+        run: |
+          set -euo pipefail
+          test "$(git -C build/inputs/upstream rev-parse HEAD)" = 6df5be0b5d12bd36a0696a9052fc90b9b08e28e9
+          test "$(git -C build/inputs/corpus rev-parse HEAD)" = da9a0ca9124a580173820e885ed1a03465b34889
+          test "$(git -C build/inputs/ontology rev-parse HEAD)" = 352c3fd3ce7228bc257f8a22c3154d69800f66b3
+          python3 build/inputs/corpus/canonical_registry.py --upstream build/inputs/upstream --out build/corpus-index --check-summary build/inputs/corpus/evidence/canonical-index-summary.json
+          python3 build/inputs/ontology/canonical_act_index.py --upstream build/inputs/upstream --out build/ontology-index --check-summary build/inputs/ontology/evidence/canonical-act-summary.json
+      - name: Verify source-locus join and adversarial controls
+        env:
+          UPSTREAM_CHECKOUT: build/inputs/upstream
+          CORPUS_INDEX: build/corpus-index/canonical-index.json
+          ONTOLOGY_INDEX: build/ontology-index/canonical-act-index.json
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -s tests -p candidate_source_join_integration.py -v
+          python3 scripts/join_candidate_sources.py --upstream "$UPSTREAM_CHECKOUT" --corpus-index "$CORPUS_INDEX" --ontology-index "$ONTOLOGY_INDEX" --out build/join --check-summary evidence/candidate-source-summary.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: candidate-source-metadata-join
+          path: build/join

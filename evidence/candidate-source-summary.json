@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "upstreamRevision": "6df5be0b5d12bd36a0696a9052fc90b9b08e28e9",
+  "corpusWorkerRevision": "da9a0ca9124a580173820e885ed1a03465b34889",
+  "ontologyWorkerRevision": "352c3fd3ce7228bc257f8a22c3154d69800f66b3",
+  "inputIdentity": {
+    "corpus/proposals/fiqh-acts/reference.json": {
+      "gitBlob": "995c4905e25d4ad8d8e223c11b21187ad4da737e",
+      "sha256": "c8464164bbba4a2133cecd6d3e969e8edf12e175b4b13f6379539087a9222f65",
+      "bytes": 93230
+    },
+    "corpus/lock.json": {
+      "gitBlob": "c0d8b4bc66303d2523c00e46df217284683023a7",
+      "sha256": "9ca16fd44e3b87c50695b49b3a0e18f76449254142187e2ac4bda4d78c5b6801",
+      "bytes": 57076
+    },
+    "corpus/records/openiti-ibnqudama-umda-shamela11315.jsonl": {
+      "gitBlob": "c16f4a705b5bc8ff2c70e846ca4453c0517cb84b",
+      "sha256": "8b797eafb616fc735be27486333f541d049463505653d1192a519acea65a12eb",
+      "bytes": 252633
+    }
+  },
+  "corpusIndexSha256": "b4e5cf72027c7c0f8056d080913d1f5ec179dbf6e8531036e0e7d8e21c62cbc5",
+  "ontologyIndexSha256": "062faf3c04669e5bd1ed2f1d4fb7f3f80c38311b8390ce9a5f7e322e86c07603",
+  "counts": {
+    "actionCandidates": 34,
+    "recordMetadataRows": 207,
+    "recordsWithoutPageSpan": 1,
+    "actionLocusLinks": 44,
+    "distinctLinkedRecordIds": 35,
+    "multiCandidateRecordIds": 6,
+    "sourcePins": 3,
+    "methodologicalPageLoci": 3,
+    "actualSourceRefs": 0
+  },
+  "recordsWithoutPageSpan": [
+    "ibn_qudama.umda.openiti_ibnqudama_umda_shamela11315.b00179"
+  ],
+  "sourceRefBlockers": [
+    "Primary witness bytes not independently reacquired by this job.",
+    "Exact passage byte boundaries and hash not supplied.",
+    "Explicit numeric source ID binding not supplied."
+  ],
+  "historicalAuthenticationPerformed": false,
+  "releaseAuthorized": false,
+  "joinSha256": "bbc515d1af4710cfab177dc47dfae8b5b1694e1965dc1852e3234200d7ef9c15"
+}

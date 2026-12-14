@@ -1,0 +1,33 @@
+{
+  "planDigest": "c769097c5ead45dbd53b8c2523467253afcf1a2bedb63b026410afc64e6747bf",
+  "jobs": [
+    {
+      "jobId": "hanbali-textual-corpus:model",
+      "result": "partial",
+      "revision": "81cecf5d0b1696b193f840235e164b86c9040045",
+      "artifact": "evidence/corpus-model-join.json",
+      "sha256": "8f109c6ee99c0bab28cf909b1614f6cd4d1c7c53f4b9b7fedd84e80925cc2d64",
+      "dependencyReceipts": {
+        "hanbali-textual-corpus:extract": "cb6432434abc4d6c0ca57f7f210b2804952c6fc0b6e891f5fd3414806cfe4e9d"
+      },
+      "limitations": [
+        "All 44 declared candidate loci join existing pinned chapter metadata, not independently fetched primary witness bytes.",
+        "Exact passage byte offsets/hash and numeric binding are still missing; no actual SourceRef issued."
+      ]
+    },
+    {
+      "jobId": "hanbali-juristic-ontology:integrate",
+      "result": "partial",
+      "revision": "81cecf5d0b1696b193f840235e164b86c9040045",
+      "artifact": "evidence/ontology-integration-join.json",
+      "sha256": "204bef21a9b107736ac72bd8488617f5ea88ef3db3d9aaa2535de57328165b6e",
+      "dependencyReceipts": {
+        "hanbali-juristic-ontology:replay": "b6b26643e1fabd5e170abb888eb54f7702bc7b52809de4d40a502d9c1b4bd21a"
+      },
+      "limitations": [
+        "Actual pinned provisional corpus and ontology indexes were combined; their hosted acceptance remains pending.",
+        "33 unresolved role signatures and all unreviewed act interpretations remain provisional; no legal authority."
+      ]
+    }
+  ]
+}
