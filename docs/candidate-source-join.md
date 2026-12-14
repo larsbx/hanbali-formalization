@@ -76,3 +76,13 @@ mutating predecessor identities. The next corpus proof job is runnable; inferenc
 integration still requires the shared-kernel replay stage. All subsequent
 semantic proofs and authentication remain independent obligations. No release
 is authorized.
+
+
+## Prospective-base refresh
+
+Coordinator automation PR #1 merged to `main` at
+`8cc93bb6b4db3267b9617c41cec352ba8caa55fb` after this branch's original
+hosted join run (`49199468154`). This evidence-only note triggers a fresh
+pull-request prospective-merge replay against that exact current base. It
+changes no candidate index, source locus, proof input, authority, admission, or
+release claim.
