@@ -1,0 +1,11 @@
+name: Research track contracts
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  registry:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/check_research_tracks.py
+      - run: python3 -m unittest discover -s tests -p test_research_tracks.py -v

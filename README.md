@@ -6,6 +6,8 @@ A coordination and research programme for **source-grounded, finite and mechanic
 
 The established Usul–Fiqh–Deontic Circuits project owns the core research and its existing worklists. See the [upstream continuity register](docs/upstream-continuity.md) for the source-pinned correspondence of every new repository to the existing tracks, proof claims, and remaining obligations. These repositories are companion specializations, not a restarted or competing research programme.
 
+The [first-milestone execution scaffold](docs/first-milestones.md) connects each specialist repository to a concrete issue, pinned reuse inputs, research prerequisites and acceptance controls. It records verification separately from source correspondence.
+
 ## Architecture
 
 | Layer | Repository | Responsibility |
@@ -36,3 +38,4 @@ No domain is claimed closed. A computation conditional on a fully specified prof
 ## Canonical upstream
 
 The [existing IDA implementation](https://github.com/larsbx/usul-al-fiqh-deontic-circuits/tree/6df5be0b5d12bd36a0696a9052fc90b9b08e28e9) is pinned in [upstream-lock.json](upstream-lock.json) at `6df5be0b5d12bd36a0696a9052fc90b9b08e28e9` (Lean 4.34.1). It already includes question-indexed judgments, source/derivation records, registry admission and Hadith modules. This repository adds a distinct research contract; it does not duplicate those definitions or claim independent Lean verification.
+
