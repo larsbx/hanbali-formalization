@@ -14,6 +14,13 @@ from join_candidate_sources import (build_join,run,summary,strict_json,parse_rec
 class SourceJoinControls(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        required=("UPSTREAM_CHECKOUT","CORPUS_INDEX","ONTOLOGY_INDEX")
+        missing=[name for name in required if name not in os.environ]
+        if missing:
+            raise unittest.SkipTest(
+                "pinned integration inputs are supplied by candidate-source-join workflow: "
+                + ",".join(missing)
+            )
         cls.up=Path(os.environ["UPSTREAM_CHECKOUT"])
         cls.corpus_path=Path(os.environ["CORPUS_INDEX"])
         cls.ontology_path=Path(os.environ["ONTOLOGY_INDEX"])
