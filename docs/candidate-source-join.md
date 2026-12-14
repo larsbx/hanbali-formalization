@@ -63,3 +63,16 @@ for automated corpus modelling and ontology integration. The next
 machine jobs acquire permitted witness bytes and establish passage byte
 bounds and independent numeric source bindings. Final human authentication
 is reserved for the [Alpha gate](https://github.com/larsbx/hanbali-formalization/issues/2).
+
+## Exact-plan handoff
+
+The [two partial reports](../evidence/source-join-worker-reports.json) advance
+corpus model construction and provisional ontology integration. Separate
+artifact receipts bind the shared join digest, both pinned upstream candidate
+indexes and the exact previous worker receipts; no actual source proof status
+is promoted. The [combined handoff](../evidence/source-join-worker-handoff.json)
+replays all 14 candidate artifacts from the four exact report bundles without
+mutating predecessor identities. The next corpus proof job is runnable; inference
+integration still requires the shared-kernel replay stage. All subsequent
+semantic proofs and authentication remain independent obligations. No release
+is authorized.

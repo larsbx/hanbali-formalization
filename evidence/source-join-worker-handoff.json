@@ -1,0 +1,40 @@
+{
+  "coordinatorRevision": "3fd68437ab4e3c06fb099c4644f90592c5c0ede4",
+  "corpusReportRevision": "da9a0ca9124a580173820e885ed1a03465b34889",
+  "ontologyReportRevision": "352c3fd3ce7228bc257f8a22c3154d69800f66b3",
+  "inferenceReportRevision": "6f303d183bb149382145a069d222615cfe52182f",
+  "joinCodeRevision": "81cecf5d0b1696b193f840235e164b86c9040045",
+  "planDigest": "c769097c5ead45dbd53b8c2523467253afcf1a2bedb63b026410afc64e6747bf",
+  "combinedPacketDigest": "2c8c22e4772f3409ae63c0fe5c774730721eece022941207a4d26beae509df28",
+  "state": "automation-in-progress",
+  "reportedCandidateJobs": [
+    "hanbali-juristic-ontology:acquire",
+    "hanbali-juristic-ontology:extract",
+    "hanbali-juristic-ontology:integrate",
+    "hanbali-juristic-ontology:model",
+    "hanbali-juristic-ontology:prove",
+    "hanbali-juristic-ontology:replay",
+    "hanbali-legal-inference:acquire",
+    "hanbali-legal-inference:extract",
+    "hanbali-legal-inference:model",
+    "hanbali-legal-inference:prove",
+    "hanbali-legal-inference:replay",
+    "hanbali-textual-corpus:acquire",
+    "hanbali-textual-corpus:extract",
+    "hanbali-textual-corpus:model"
+  ],
+  "readyJobs": [
+    "hanbali-textual-corpus:prove",
+    "hanbali-formal-kernel:acquire",
+    "hanbali-faraid-research:acquire",
+    "hanbali-usul-al-fiqh-research:acquire",
+    "hanbali-qawaid-research:acquire",
+    "hanbali-muamalat-research:acquire",
+    "hanbali-hadith-ilal-research:acquire",
+    "hanbali-tahrir-al-madhhab-research:acquire",
+    "taymiyyan-logic-research:acquire"
+  ],
+  "waitingInferenceIntegration": true,
+  "releaseAuthorized": false,
+  "meaning": "Four exact worker report bundles replayed, local artifact identity checks only"
+}

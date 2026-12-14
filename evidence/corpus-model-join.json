@@ -1,0 +1,29 @@
+{
+  "workerRevisionDescriptor": "81cecf5d0b1696b193f840235e164b86c9040045",
+  "coordinatorRevision": "3fd68437ab4e3c06fb099c4644f90592c5c0ede4",
+  "corpusWorkerRevision": "da9a0ca9124a580173820e885ed1a03465b34889",
+  "ontologyWorkerRevision": "352c3fd3ce7228bc257f8a22c3154d69800f66b3",
+  "upstreamRevision": "6df5be0b5d12bd36a0696a9052fc90b9b08e28e9",
+  "joinSha256": "bbc515d1af4710cfab177dc47dfae8b5b1694e1965dc1852e3234200d7ef9c15",
+  "summarySha256": "e97660af8297309158b7edfc064fe8dd4cab85c3a0bc0e643c3796c4c928dab7",
+  "counts": {
+    "actionCandidates": 34,
+    "recordMetadataRows": 207,
+    "recordsWithoutPageSpan": 1,
+    "actionLocusLinks": 44,
+    "distinctLinkedRecordIds": 35,
+    "multiCandidateRecordIds": 6,
+    "sourcePins": 3,
+    "methodologicalPageLoci": 3,
+    "actualSourceRefs": 0
+  },
+  "sourceRefBlockers": [
+    "Primary witness bytes not independently reacquired by this job.",
+    "Exact passage byte boundaries and hash not supplied.",
+    "Explicit numeric source ID binding not supplied."
+  ],
+  "sourceCorrespondence": "unreviewed",
+  "releaseAuthorized": false,
+  "jobId": "hanbali-textual-corpus:model",
+  "scope": "source-indexed typed candidate metadata model; no actual SourceRef or passage-byte evidence"
+}
