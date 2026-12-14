@@ -50,7 +50,7 @@ jobs:
           ONTOLOGY_INDEX: build/ontology-index/canonical-act-index.json
         run: |
           set -euo pipefail
-          python3 -m unittest discover -s tests -p test_candidate_source_join.py -v
+          python3 -m unittest discover -s tests -p candidate_source_join_integration.py -v
           python3 scripts/join_candidate_sources.py --upstream "$UPSTREAM_CHECKOUT" --corpus-index "$CORPUS_INDEX" --ontology-index "$ONTOLOGY_INDEX" --out build/join --check-summary evidence/candidate-source-summary.json
       - uses: actions/upload-artifact@v4
         with:
