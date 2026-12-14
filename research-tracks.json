@@ -1,0 +1,537 @@
+{
+  "schemaVersion": 1,
+  "snapshotDate": "2026-12-13",
+  "upstream": {
+    "repository": "usul-al-fiqh-deontic-circuits",
+    "revision": "6df5be0b5d12bd36a0696a9052fc90b9b08e28e9",
+    "toolchain": "leanprover/lean4:v4.34.1"
+  },
+  "sharedKernel": {
+    "repository": "hanbali-formal-kernel",
+    "revision": "e3ab076964f3ce3f98ce5a7fe93c9cf5b276e09e"
+  },
+  "tracks": [
+    {
+      "repository": "hanbali-formal-kernel",
+      "seedRevision": "e3ab076964f3ce3f98ce5a7fe93c9cf5b276e09e",
+      "obligation": "HB-F01/F05",
+      "title": "Bind finite coverage and candidate review to exact IDA evidence",
+      "issue": "https://github.com/larsbx/hanbali-formal-kernel/issues/2",
+      "researchPrerequisites": [
+        "hanbali-textual-corpus",
+        "hanbali-juristic-ontology"
+      ],
+      "inputs": [
+        {
+          "path": "formal/lean/Usul/Typing/IDAJudgment.lean",
+          "blob": "b81ae7bda96e82d1cc6ecc165a421062ed9ac9ab"
+        },
+        {
+          "path": "formal/lean/Usul/Typing/IDAAdmission.lean",
+          "blob": "ce27efc23813c36de10d79de251c0ff0155b6eda"
+        },
+        {
+          "path": "formal/lean/Usul/Typing/IDADerivation.lean",
+          "blob": "dad9f0d0862f9b9951d1eb762780b73c4746c6e4"
+        },
+        {
+          "path": "formal/lean/Usul/Typing/IDAOmissionSemantics.lean",
+          "blob": "b71d02c445a3bce1cce8936bea06f615faf169b2"
+        }
+      ],
+      "goal": "Replace freely supplied Coverage.certified and editorial attested labels at the admission boundary with a checked receipt over an explicitly delimited catalogue, exact inquiry key and active registry revision. Keep Hanbali candidate resolution distinct from IDA admission.",
+      "proofObligation": "Prove receipt verification sound for the finite catalogue and exact key; prove stale, missing, revoked or mismatching receipts cannot authorize the guarded candidate. External completeness and source interpretation stay assumptions.",
+      "controls": [
+        "missing catalogue row",
+        "wrong inquiry/profile",
+        "revoked reviewer or stale registry",
+        "forged source reference",
+        "valid receipt with disputed reading"
+      ],
+      "status": "proposed",
+      "sourceCorrespondence": "unreviewed",
+      "verification": {
+        "seedHostedPush": {
+          "runId": 49050923303,
+          "conclusion": "failure"
+        },
+        "repairPR": "https://github.com/larsbx/hanbali-formal-kernel/pull/1",
+        "repairHead": "884cd7276b90964f984f0eac199542c90ca1f770",
+        "localReplay": {
+          "kind": "exact-source-blobs-local-pinned-dependency-paths",
+          "auditedEndpoints": 14
+        },
+        "repairHosted": "pending-at-snapshot"
+      }
+    },
+    {
+      "repository": "hanbali-textual-corpus",
+      "seedRevision": "9f3254fe7334b925c29dfc293685fa53653ee5b3",
+      "obligation": "HB-F02",
+      "title": "Bind passage witnesses to the canonical corpus registry",
+      "issue": "https://github.com/larsbx/hanbali-textual-corpus/issues/1",
+      "researchPrerequisites": [],
+      "inputs": [
+        {
+          "path": "corpus/registry.json",
+          "blob": "3fbc26479d52d7c7b3663fbd0e03e0db1201c767"
+        },
+        {
+          "path": "corpus/lock.json",
+          "blob": "c0d8b4bc66303d2523c00e46df217284683023a7"
+        }
+      ],
+      "goal": "Extend the existing SHA-256 byte-range preflight with canonical work/edition/witness identity joins and reproducible lock validation. Select one existing, rights-cleared source witness rather than importing a competing corpus.",
+      "proofObligation": "Specify exact bytes-to-SourceRef projection and prove/check that matching hashes and locators are necessary for the projection. Review provenance and interpretation separately; never promote a hash match into authenticity.",
+      "controls": [
+        "wrong edition with same passage text",
+        "out-of-range or altered bytes",
+        "unregistered witness",
+        "duplicate scan",
+        "contested transcription"
+      ],
+      "status": "proposed",
+      "sourceCorrespondence": "unreviewed",
+      "verification": {
+        "seedHostedPush": {
+          "runId": 49051101581,
+          "conclusion": "success"
+        }
+      }
+    },
+    {
+      "repository": "hanbali-juristic-ontology",
+      "seedRevision": "67ff83b1c03abb16e4a40582b75ab5ee0632e519",
+      "obligation": "HB-F03",
+      "title": "Use canonical typed act IDs and versioned role signatures",
+      "issue": "https://github.com/larsbx/hanbali-juristic-ontology/issues/1",
+      "researchPrerequisites": [],
+      "inputs": [
+        {
+          "path": "formal/lean/Usul/Typing/IDAJudgment.lean",
+          "blob": "b81ae7bda96e82d1cc6ecc165a421062ed9ac9ab"
+        },
+        {
+          "path": "formal/lean/Usul/Signature.lean",
+          "blob": "20282128d10d6deef0f778f93dcfe9902ca5c00d"
+        }
+      ],
+      "goal": "Map the current ontology registry to the existing ACT-01 candidate kind and ordered role registry, retaining local concepts only with explicit namespaced identifiers. Do not identify acts from translations.",
+      "proofObligation": "Define a partial typed mapping with explicit unresolveds; test referential integrity, role order, version equality and normative versus validity question separation.",
+      "controls": [
+        "same-label distinct concepts",
+        "same-sort role swap",
+        "unknown upstream kind",
+        "stale profile",
+        "normative/validity conflation"
+      ],
+      "status": "proposed",
+      "sourceCorrespondence": "unreviewed",
+      "verification": {
+        "seedHostedPush": {
+          "runId": 49051099362,
+          "conclusion": "success"
+        }
+      }
+    },
+    {
+      "repository": "hanbali-legal-inference",
+      "seedRevision": "034af0d6f669f8a4903d3ee4439d79bf90dfa30a",
+      "obligation": "HB-F04",
+      "title": "Formalize finite scoped precedence without silent conflict resolution",
+      "issue": "https://github.com/larsbx/hanbali-legal-inference/issues/1",
+      "researchPrerequisites": [
+        "hanbali-formal-kernel"
+      ],
+      "inputs": [
+        {
+          "path": "formal/lean/Usul/FiniteGrounded.lean",
+          "blob": "ff4b8a315f7f6dd0f93ede98002577c633c41104"
+        },
+        {
+          "path": "formal/lean/Usul/Tarjih.lean",
+          "blob": "d3462b37d719042cb36609d6847523075cf287af"
+        },
+        {
+          "path": "formal/lean/Usul/Taarud.lean",
+          "blob": "18e645aa1a7fa30b64b9727f2dc0e3d0212dba30"
+        },
+        {
+          "path": "formal/lean/Usul/Typing/IDAAdmission.lean",
+          "blob": "ce27efc23813c36de10d79de251c0ff0155b6eda"
+        }
+      ],
+      "goal": "Give the existing priority preflight an explicitly typed finite graph interface using exact question/profile keys and reviewed source relation edges. Define unique maximal, multiple incomparable, cyclic and incomplete outcomes.",
+      "proofObligation": "In Lean prove that a unique maximal element, if it exists under the supplied finite strict partial order and complete carrier, is independent of input enumeration. Do not equate descriptive precedence, argument acceptance and actual judgment admission.",
+      "controls": [
+        "cycle",
+        "incomparable maxima",
+        "omitted candidate",
+        "unrelated source edge",
+        "permutation/duplicate controls"
+      ],
+      "status": "proposed",
+      "sourceCorrespondence": "unreviewed",
+      "verification": {
+        "seedHostedPush": {
+          "runId": 49051128136,
+          "conclusion": "success"
+        }
+      }
+    },
+    {
+      "repository": "hanbali-faraid-research",
+      "seedRevision": "13602bd5acf20c5b40ab1696b461cfd1f1359848",
+      "obligation": "FAR-01",
+      "title": "Scaffold net-estate and exact heir-eligibility model",
+      "issue": "https://github.com/larsbx/hanbali-faraid-research/issues/2",
+      "researchPrerequisites": [
+        "hanbali-formal-kernel",
+        "hanbali-textual-corpus"
+      ],
+      "inputs": [
+        {
+          "path": "formal/lean/Usul/Muamalat.lean",
+          "blob": "ea7ef37e7932e5f0ff235ca10ab7df0512fe41e0"
+        },
+        {
+          "path": "formal/lean/Usul/Readings/RajabA20.lean",
+          "blob": "a22880c6ed8832ce48136695be76f0bf92b6e995"
+        }
+      ],
+      "goal": "Define gross estate, evidenced liabilities and distributable estate separately; encode a small finite heir identity/eligibility carrier with explicit blockers and reviewed rule identifiers. Keep normalization arithmetic distinct from allocation policy.",
+      "proofObligation": "Prove conservation and nonnegativity for a selected nonnegative net estate and positive weights; prove an unresolved/disputed estate, duplicate heir identity or missing blocking evidence cannot yield an allocation candidate. Model under/exact/over cases distinctly.",
+      "controls": [
+        "duplicate heir",
+        "negative or disputed estate",
+        "zero estate",
+        "blocked heir",
+        "competing residuaries",
+        "over/under normalization not automatic doctrine"
+      ],
+      "status": "proposed",
+      "sourceCorrespondence": "unreviewed",
+      "verification": {
+        "seedHostedPush": {
+          "runId": 49051166020,
+          "conclusion": "failure"
+        },
+        "repairPR": "https://github.com/larsbx/hanbali-faraid-research/pull/1",
+        "repairHead": "760b9712273b8767697635da228e23513dd4c9ad",
+        "localReplay": {
+          "kind": "exact-source-blobs-local-pinned-dependency-paths",
+          "auditedEndpoints": 5
+        },
+        "repairHosted": "pending-at-snapshot"
+      }
+    },
+    {
+      "repository": "hanbali-usul-al-fiqh-research",
+      "seedRevision": "11922fbeabe3265eb8366c1ebc0deef4f208672c",
+      "obligation": "USUL-01",
+      "title": "Source-silence coverage certificates over existing IDA judgment scopes",
+      "issue": "https://github.com/larsbx/hanbali-usul-al-fiqh-research/issues/2",
+      "researchPrerequisites": [
+        "hanbali-formal-kernel"
+      ],
+      "inputs": [
+        {
+          "path": "formal/lean/Usul/IDA.lean",
+          "blob": "e660d5c62dc4cda4241ea8625901ac0b86dad62d"
+        },
+        {
+          "path": "formal/lean/Usul/Sadi.lean",
+          "blob": "c6c042fe14882434d0c64a2b272c1b4f7ff9f0ce"
+        },
+        {
+          "path": "formal/lean/Usul/Typing/IDAJudgment.lean",
+          "blob": "b81ae7bda96e82d1cc6ecc165a421062ed9ac9ab"
+        },
+        {
+          "path": "formal/lean/Usul/Typing/IDAOmissionSemantics.lean",
+          "blob": "b71d02c445a3bce1cce8936bea06f615faf169b2"
+        }
+      ],
+      "goal": "Replace externally asserted silence in one bounded HanbaliUsul assessment with a receipt describing a finite reviewed evidence inventory and complete IDA scope. Map candidate outputs to the existing IDA constraints, preserving unknown, conflict and authorization.",
+      "proofObligation": "Prove silence-derived candidates require the checked coverage and classified domain; show no conversion to a validity answer or admitted judgment. Connect to M16/ACT-08 without recasting it as closed.",
+      "controls": [
+        "empty search",
+        "missing passage",
+        "wrong domain",
+        "incomplete review",
+        "cross-profile key",
+        "conflicting narration"
+      ],
+      "status": "proposed",
+      "sourceCorrespondence": "unreviewed",
+      "verification": {
+        "seedHostedPush": {
+          "runId": 49051167386,
+          "conclusion": "failure"
+        },
+        "repairPR": "https://github.com/larsbx/hanbali-usul-al-fiqh-research/pull/1",
+        "repairHead": "777a174b15d5ecf09225f11398953aff02ee4c02",
+        "localReplay": {
+          "kind": "exact-source-blobs-local-pinned-dependency-paths",
+          "auditedEndpoints": 8
+        },
+        "repairHosted": "pending-at-snapshot"
+      }
+    },
+    {
+      "repository": "hanbali-qawaid-research",
+      "seedRevision": "ac9f45e397a046ad32dc7ea2a4a06c1d28925d85",
+      "obligation": "QAW-01",
+      "title": "Reuse the M8 maxim/exception worklist in one scoped applicability pilot",
+      "issue": "https://github.com/larsbx/hanbali-qawaid-research/issues/2",
+      "researchPrerequisites": [
+        "hanbali-formal-kernel",
+        "hanbali-textual-corpus"
+      ],
+      "inputs": [
+        {
+          "path": "formal/lean/Usul/Qawaid.lean",
+          "blob": "f403baf4ad3de1d3a9b83224a05e5a1e293c6537"
+        },
+        {
+          "path": "formal/lean/Usul/Sadi.lean",
+          "blob": "c6c042fe14882434d0c64a2b272c1b4f7ff9f0ce"
+        },
+        {
+          "path": "formal/lean/Usul/Schema.lean",
+          "blob": "ac07f17c7eee1a2e0c4a54d82a9c3ccee7a19aea"
+        },
+        {
+          "path": "corpus/worklists/rajab_m8.json",
+          "blob": "445026f15bdcee81baf0ab2705f662149324d609"
+        }
+      ],
+      "goal": "Select one existing M8 encoded maxim and its enumerated exception candidates, with source and scope identity. Bind exception inventory completeness to a finite reviewed version; do not re-extract the existing corpus.",
+      "proofObligation": "Prove that a certified finite exception inventory with a verified applicable exception blocks the generic candidate, and missing/contested coverage withholds it. Keep a maxim from becoming a final ruling.",
+      "controls": [
+        "omitted exception",
+        "competing maxim",
+        "unrelated scope",
+        "contested challenger",
+        "forged inventory"
+      ],
+      "status": "proposed",
+      "sourceCorrespondence": "unreviewed",
+      "verification": {
+        "seedHostedPush": {
+          "runId": 49051162809,
+          "conclusion": "failure"
+        },
+        "repairPR": "https://github.com/larsbx/hanbali-qawaid-research/pull/1",
+        "repairHead": "75d705657017e4a7f35981008ad5ee43383961f5",
+        "localReplay": {
+          "kind": "exact-source-blobs-local-pinned-dependency-paths",
+          "auditedEndpoints": 3
+        },
+        "repairHosted": "pending-at-snapshot"
+      }
+    },
+    {
+      "repository": "hanbali-muamalat-research",
+      "seedRevision": "5bfd94aa8c12c3c8c5860772d82b9a6934b62476",
+      "obligation": "MUA-01",
+      "title": "Typed contract lifecycle and conditional consent screening",
+      "issue": "https://github.com/larsbx/hanbali-muamalat-research/issues/2",
+      "researchPrerequisites": [
+        "hanbali-formal-kernel",
+        "hanbali-usul-al-fiqh-research"
+      ],
+      "inputs": [
+        {
+          "path": "formal/lean/Usul/Muamalat.lean",
+          "blob": "ea7ef37e7932e5f0ff235ca10ab7df0512fe41e0"
+        },
+        {
+          "path": "formal/lean/Usul/Agency.lean",
+          "blob": "445f03ac80494362b6b1e46c6245848496efd86c"
+        },
+        {
+          "path": "formal/lean/Usul/Typing/IDAOmissionEventBridge.lean",
+          "blob": "8a609c754448599b311163360125829945085665"
+        },
+        {
+          "path": "formal/lean/Usul/Typing/IDACaseWorkbench.lean",
+          "blob": "4208b18720541a5a1eafad44e51a2c61efc2a257"
+        }
+      ],
+      "goal": "Use the existing typed act and agency machinery for one synthetic sale or repayment lifecycle; keep consent, authority, validity and legal effects separate. Require exact inquiry, occurrence and profile identity.",
+      "proofObligation": "Prove that the candidate screening cannot clear when consent or required authority is absent, disputed or stale; compare to independently implemented finite transition controls. Explicitly separate modeled event history from actual-world truth.",
+      "controls": [
+        "revocation",
+        "replayed occurrence",
+        "consent for other act",
+        "gift exception not blanket defect",
+        "unknown facts",
+        "out-of-scope mandate"
+      ],
+      "status": "proposed",
+      "sourceCorrespondence": "unreviewed",
+      "verification": {
+        "seedHostedPush": {
+          "runId": 49051192025,
+          "conclusion": "failure"
+        },
+        "repairPR": "https://github.com/larsbx/hanbali-muamalat-research/pull/1",
+        "repairHead": "3560a1b040a650043add4c043ddccd707311d022",
+        "localReplay": {
+          "kind": "exact-source-blobs-local-pinned-dependency-paths",
+          "auditedEndpoints": 4
+        },
+        "repairHosted": "pending-at-snapshot"
+      }
+    },
+    {
+      "repository": "hanbali-hadith-ilal-research",
+      "seedRevision": "031e6b243a9e196f4123e2c7dee0e3d6529ea4f5",
+      "obligation": "HIL-01",
+      "title": "Witness-bound narrator and transmission-edge identity",
+      "issue": "https://github.com/larsbx/hanbali-hadith-ilal-research/issues/2",
+      "researchPrerequisites": [
+        "hanbali-textual-corpus",
+        "hanbali-juristic-ontology"
+      ],
+      "inputs": [
+        {
+          "path": "formal/lean/Hadith/Isnad.lean",
+          "blob": "9093445efcc09f0adb08a7d9c488f22767069cc2"
+        },
+        {
+          "path": "formal/lean/Hadith/Turuq.lean",
+          "blob": "558fbe0ee8ac0e823227530da321112950a47879"
+        },
+        {
+          "path": "formal/lean/Hadith/ClassicalCriteria.lean",
+          "blob": "e4331162ca45d7ceff4930024b507715d3608974"
+        }
+      ],
+      "goal": "Connect one bounded synthetic transmission graph to stable report, narrator and passage identifiers, with exact reviewed edge witnesses. Reuse the upstream chain and route primitives.",
+      "proofObligation": "Prove the admissible score is withheld unless each edge has matching report/narrator identity and reviewed evidence. A strict time/rank hypothesis may justify acyclicity; chronology alone does not establish transmission.",
+      "controls": [
+        "same-name narrators",
+        "disputed link",
+        "empty chain",
+        "different report passage",
+        "shared madar",
+        "unreviewed hidden defect"
+      ],
+      "status": "proposed",
+      "sourceCorrespondence": "unreviewed",
+      "verification": {
+        "seedHostedPush": {
+          "runId": 49051210059,
+          "conclusion": "failure"
+        },
+        "repairPR": "https://github.com/larsbx/hanbali-hadith-ilal-research/pull/1",
+        "repairHead": "839adb537aa56ec74e769a314557415f0f35600f",
+        "localReplay": {
+          "kind": "exact-source-blobs-local-pinned-dependency-paths",
+          "auditedEndpoints": 4
+        },
+        "repairHosted": "pending-at-snapshot"
+      }
+    },
+    {
+      "repository": "hanbali-tahrir-al-madhhab-research",
+      "seedRevision": "3967880fddde921eb9a240952dd3d783de93e364",
+      "obligation": "TAH-01/02",
+      "title": "Issue-indexed attribution and source-bound precedence certificates",
+      "issue": "https://github.com/larsbx/hanbali-tahrir-al-madhhab-research/issues/2",
+      "researchPrerequisites": [
+        "hanbali-textual-corpus",
+        "hanbali-legal-inference"
+      ],
+      "inputs": [
+        {
+          "path": "formal/lean/Usul/Reconcile.lean",
+          "blob": "c9c52e8886581b8fb17b7820c106a241eaf5a2bd"
+        },
+        {
+          "path": "formal/lean/Usul/Tarjih.lean",
+          "blob": "d3462b37d719042cb36609d6847523075cf287af"
+        },
+        {
+          "path": "formal/lean/Usul/Taarud.lean",
+          "blob": "18e645aa1a7fa30b64b9727f2dc0e3d0212dba30"
+        }
+      ],
+      "goal": "Record riwaya/wajh, exact issue, holder, edition and alternative readings. Introduce an externally evidenced, explicitly scoped policy relation for comparing candidates; do not derive mu'tamad from votes or author order.",
+      "proofObligation": "Reuse the finite comparison interface from legal-inference for a small candidate set. Prove copied-source duplication cannot change the selection; cycles and incomparability remain unresolved. A descriptive attribution remains distinct from proof-based tarjih.",
+      "controls": [
+        "duplicate scan",
+        "same holder different issue",
+        "equal profiles",
+        "unreviewed precedence",
+        "cycle or incomparable alternative"
+      ],
+      "status": "proposed",
+      "sourceCorrespondence": "unreviewed",
+      "verification": {
+        "seedHostedPush": {
+          "runId": 49051205992,
+          "conclusion": "failure"
+        },
+        "repairPR": "https://github.com/larsbx/hanbali-tahrir-al-madhhab-research/pull/1",
+        "repairHead": "8937f8325b8d56c8180225d9eacde99587ffb89f",
+        "localReplay": {
+          "kind": "exact-source-blobs-local-pinned-dependency-paths",
+          "auditedEndpoints": 3
+        },
+        "repairHosted": "pending-at-snapshot"
+      }
+    },
+    {
+      "repository": "taymiyyan-logic-research",
+      "seedRevision": "762eeb0a9ca5e2e46d92655d3c37964f5c1621ad",
+      "obligation": "TAY-02/03",
+      "title": "Bind finite observational identifiability to IDA-01",
+      "issue": "https://github.com/larsbx/taymiyyan-logic-research/issues/2",
+      "researchPrerequisites": [
+        "hanbali-formal-kernel"
+      ],
+      "inputs": [
+        {
+          "path": "formal/lean/Usul/Cat/Factor.lean",
+          "blob": "ac2177715e427f6b61337d6aa302069bc1c816d6"
+        },
+        {
+          "path": "formal/lean/Usul/Qiyas.lean",
+          "blob": "a4661e445d660ec0fcad748a5ab00bef24a754e4"
+        },
+        {
+          "path": "formal/lean-mathlib/UsulMathlib/IDAIdentifiability.lean",
+          "blob": "a969b1a78141ad70e407b5570faf5c4ed788b281"
+        }
+      ],
+      "goal": "Instantiate the existing factoring interpretation interface on a finite, explicitly enumerated reachable feature carrier and attested subset. Treat Mathlib candidate counts as independent until the upstream exact-head checks pass.",
+      "proofObligation": "Use upstream unattested_assignment and extensions_unique_iff_attested to characterize observed consistency versus identification; construct two extensions at an unattested reachable feature. Count only at a checked upstream cardinality boundary.",
+      "controls": [
+        "unreachable class",
+        "duplicate particular",
+        "conflicting labels",
+        "empty observation",
+        "two agreeing fits differing at unseen class",
+        "source attribution separate"
+      ],
+      "status": "proposed",
+      "sourceCorrespondence": "unreviewed",
+      "verification": {
+        "seedHostedPush": {
+          "runId": 49051207698,
+          "conclusion": "failure"
+        },
+        "repairPR": "https://github.com/larsbx/taymiyyan-logic-research/pull/1",
+        "repairHead": "595b301f69c0f923fc0292d8568ea708bb72d6bf",
+        "localReplay": {
+          "kind": "exact-source-blobs-local-pinned-dependency-paths",
+          "auditedEndpoints": 3
+        },
+        "repairHosted": "pending-at-snapshot"
+      }
+    }
+  ]
+}
