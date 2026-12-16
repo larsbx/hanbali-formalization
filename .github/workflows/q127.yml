@@ -1,0 +1,61 @@
+name: Q127 candidate extraction
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  q127:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: larsbx/usul-al-fiqh-deontic-circuits
+          ref: 6df5be0b5d12bd36a0696a9052fc90b9b08e28e9
+          path: upstream
+          persist-credentials: false
+      - name: Acquire, extract and replay partial packet
+        run: |
+          set -euo pipefail
+          PYTHONPATH=scripts Q127_ROOT=upstream python3 -m unittest discover -s tests -p q127_integration.py -v
+          python3 scripts/extract_q127.py upstream build/q127
+          python3 scripts/plan_alpha.py --reports build/q127/reports.json --artifacts build/q127/worker-output --out build/check
+          python3 - <<'PY'
+          import json, pathlib
+          def read(d):
+              return json.loads(pathlib.Path("build", d, "alpha-review-packet.json").read_bytes())
+          if read("check") != read("q127"):
+              raise ValueError("Packet mismatch")
+          PY
+      - name: Replay existing reading on nine candidate annotations
+        working-directory: upstream/formal/lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.34.1
+          lean --version
+          lake build Usul.Readings.Mubashara
+          out="$GITHUB_WORKSPACE/build/q127"
+          lake env lean -DwarningAsError=true "$out/Q127.lean" | tee "$out/lean.log"
+          python3 - "$out/lean.log" <<'PY'
+          import pathlib, re, sys
+          lines = pathlib.Path(sys.argv[1]).read_text().splitlines()
+          for i in range(9):
+              if i >= len(lines) or not re.fullmatch(
+                  rf"'q127_f{i:03d}' (does not depend on any axioms|depends on axioms: \[propext\])", lines[i]):
+                  raise ValueError(lines)
+          if len(lines) != 9:
+              raise ValueError(lines)
+          PY
+          sha256sum "$out"/{Q127.lean,lean.log,worker-output/q127.json}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: q127-partial
+          path: build/q127
+          if-no-files-found: error
