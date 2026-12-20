@@ -4,6 +4,7 @@ import json
 import sys
 from pathlib import Path
 
+import witness_q127
 from acquire_seed_inputs import acquire
 from check_research_tracks import ROOT, git, require
 from plan_alpha import digest, evaluate, make_plan
@@ -23,7 +24,7 @@ PINS = {INDEX: "445026f15bdcee81baf0ab2705f662149324d609",
         LEAN: "10c1858e2ed6e9398ccc54792c58de1225634595"}
 GAPS = [
     "Only M8 q127, nine far records, not nine proven exceptions or an exhaustive catalogue.",
-    "Candidate record locators only; no primary witness byte replay, authentication or SourceRef.",
+    "Locked digital excerpt bounds only; no edition authentication, interpretation review or SourceRef.",
     "Facts, classifications and attributions unreviewed. Four disputes retained; no adjudication.",
     "Only the two-factor reading; cause alone without direct act and other maxims excluded.",
     "No inference of validity, authority, school position or legal judgment. M16/ACT admission not attempted.",
@@ -107,7 +108,23 @@ def render(result):
     return "\n".join(lines) + "\n"
 
 
-def run(checkout, out):
+def corpus_report(packet, registry, rev, evidence, root):
+    job = "hanbali-textual-corpus:extract"
+    require(job in packet["readyJobs"], "Corpus extraction not ready")
+    dep = next(r for r in packet["receipts"] if r["jobId"] == "hanbali-textual-corpus:acquire")
+    deps = {dep["jobId"]: dep["receiptDigest"]}
+    artifact = dict(jobId=job, dependencyReceipts=deps, planDigest=packet["planDigest"],
+                    workerRevision=rev, upstreamRevision=registry["upstream"]["revision"],
+                    evidence=evidence, limitations=witness_q127.LIMITS, releaseAuthorized=False)
+    payload = (json.dumps(artifact, indent=2, sort_keys=True) + "\n").encode()
+    name = "q127-witness.json"
+    (root / name).write_bytes(payload)
+    print(job, rev, sha(payload), digest(evidence))
+    return dict(jobId=job, result="partial", revision=rev, artifact=name, sha256=sha(payload),
+                dependencyReceipts=deps, limitations=witness_q127.LIMITS)
+
+
+def run(checkout, out, witness):
     registry = json.loads((ROOT / "research-tracks.json").read_bytes())
     lock = json.loads((ROOT / "upstream-lock.json").read_bytes())
     plan = make_plan(registry, lock)
@@ -118,6 +135,9 @@ def run(checkout, out):
     for path, blob in PINS.items():
         require(git(checkout, "rev-parse", "HEAD:" + path) == blob, "Checkout mismatch")
     result = extract(data)
+    evidence = witness_q127.replay(checkout, witness.read_bytes(), result)
+    corpus = corpus_report(packet, registry, rev, evidence, out / "worker-output")
+    result["witnessArtifactSha256"] = corpus["sha256"]
     source = render(result).encode()
     (out / "Q127.lean").write_bytes(source)
     job = TRACK + ":extract"
@@ -130,11 +150,13 @@ def run(checkout, out):
     root = out / "worker-output"
     (root / "q127.json").write_bytes(payload)
     reports = json.loads((out / "reports.json").read_bytes())
+    reports["jobs"].append(corpus)
     reports["jobs"].append(dict(jobId=job, result="partial", revision=rev,
                                 artifact="q127.json", sha256=sha(payload),
                                 dependencyReceipts=deps, limitations=GAPS))
     updated = evaluate(plan, reports, root)
-    require(TRACK + ":model" in updated["readyJobs"] and not updated["releaseAuthorized"], "Plan")
+    require(TRACK + ":model" in updated["readyJobs"] and "hanbali-textual-corpus:model" in updated["readyJobs"]
+            and not updated["releaseAuthorized"], "Plan")
     for name, obj in (("reports", reports), ("alpha-review-packet", updated)):
         (out / (name + ".json")).write_text(json.dumps(obj, indent=2) + "\n")
     print("partial QAW-01 extraction", rev, sha(payload), updated["packetDigest"])

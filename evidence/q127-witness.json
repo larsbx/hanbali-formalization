@@ -1,0 +1,127 @@
+{
+  "correspondence": "unreviewed",
+  "edition": "D\u0101r al-Fikr (Shamela 21730), OpenITI .completed",
+  "gitBlob": "448dee395cb80611b189dcc0b9f866c4d6bc254f",
+  "inputBlobs": {
+    "corpus/lock.json": "c0d8b4bc66303d2523c00e46df217284683023a7",
+    "corpus/records/openiti-rajab-shamela21730.jsonl": "b599ebdb37efc8383295c189569188b6026b33ef",
+    "corpus/registry.json": "3fbc26479d52d7c7b3663fbd0e03e0db1201c767",
+    "pipeline/usul_corpus/__init__.py": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "pipeline/usul_corpus/arabic.py": "eae1a6a3a584d1ddcfd51fc0b209721091916bec",
+    "pipeline/usul_corpus/hudud.py": "a926a6753ee9acdc1d6c27e75f08e282df8d4c45",
+    "pipeline/usul_corpus/openiti.py": "872287173db48f33701bd7fceada58f019bff9bb",
+    "pipeline/usul_corpus/records.py": "06ff9d801ed577ec01121e12e7ef96bf7d4cb4f2",
+    "pipeline/usul_corpus/segment.py": "69bdfb6d08db829dabf5b8e2d89d3adc195bb5bb"
+  },
+  "provider": {
+    "bytes": 1660710,
+    "commit": "7b745ec7b83d6d4971f937364dbdec2fe0ba2a40",
+    "sha256": "f077fdf1ba4ec9cfecafed8b5e0023e850f57084e17463847cc238e3d1128e68",
+    "url": "https://raw.githubusercontent.com/OpenITI/0800AH/7b745ec7b83d6d4971f937364dbdec2fe0ba2a40/data/0795IbnRajabHanbali/0795IbnRajabHanbali.Qawacid/0795IbnRajabHanbali.Qawacid.Shamela0021730-ara1.completed",
+    "witness": "openiti-rajab-shamela21730"
+  },
+  "ranges": [
+    {
+      "compactSha256": "eed9a29115d99fd6a154556dfb1ba5d17307c961f57dc8f5d2203ba1c06df74e",
+      "endByteExclusive": 1084037,
+      "excerptSha256": "b31e1df5c516037f92b768a820c6a0ff45123889584c6566f201452b421d4c1c",
+      "id": "ibn_rajab.taqrir_qawaid.openiti_rajab_shamela21730.q127",
+      "lineSha256": "3febb3e87242577a9997832189bd3d9f0b1e3862e120f0335c90497adf4ae94b",
+      "locator": "src:openiti-rajab-shamela21730/v01:p284#q127",
+      "rawSha256": "6af04713587218051d709831021595de2272248a5bd7c6c32bc41dd128dcb8b1",
+      "startByte": 1083303
+    },
+    {
+      "compactSha256": "921c93ded3ec6a046603fff0d2ad38bb89a242764b9aba300d1d100ee8afa6ca",
+      "endByteExclusive": 1084100,
+      "excerptSha256": "f7e73b167611606f7dc968a95d4e51e4cdff55e704c37d28a10379c2c764fa62",
+      "id": "ibn_rajab.taqrir_qawaid.openiti_rajab_shamela21730.q127.f000",
+      "lineSha256": "f54d3e8549464e6d2c99c6a0df26b736938bb6c6bda348a18638572f431d5205",
+      "locator": "src:openiti-rajab-shamela21730/v01:p284#q127.f000",
+      "rawSha256": "aa7aaf0e3706f57095e93217820532b1c52297ab01fd89f9e3c9135255d5f77f",
+      "startByte": 1083910
+    },
+    {
+      "compactSha256": "992017501b95b438dd4172a61b0b13142f769a9ccdbe6dc1e42ffa8101564b58",
+      "endByteExclusive": 1084251,
+      "excerptSha256": "a54b09c1481005b119f4aed32af2788ae30d36f372e9d7a47436d5f73fde6ad0",
+      "id": "ibn_rajab.taqrir_qawaid.openiti_rajab_shamela21730.q127.f001",
+      "lineSha256": "59b29ee36e8b36ca22a7825e0a957adfbf92f8f3b5f7394df76190b0bc646b63",
+      "locator": "src:openiti-rajab-shamela21730/v01:p284#q127.f001",
+      "rawSha256": "3d96cabbcdd68267afd4a3994b754c59f2e25044f1cece6f9a7bdfb51f9a29dc",
+      "startByte": 1084114
+    },
+    {
+      "compactSha256": "00a678a59797651cdfad7416eedd89ed8b9aa2d4c7e77d2586a97dffe1063b7a",
+      "endByteExclusive": 1085013,
+      "excerptSha256": "261b7d5e97dce4b19fbca837db9c0fbd373d372120201a191e58428debf87074",
+      "id": "ibn_rajab.taqrir_qawaid.openiti_rajab_shamela21730.q127.f002",
+      "lineSha256": "b6b92cfa882bd09ff1ad0c56143354764803f22e87e206d66e729eb63e554a0b",
+      "locator": "src:openiti-rajab-shamela21730/v01:p284#q127.f002",
+      "rawSha256": "02b58b6b3ecfb97e4869f3e2fdcd0cc5d9f80e71af83c3b207ae3b7accdf1a07",
+      "startByte": 1084266
+    },
+    {
+      "compactSha256": "bb63efb1edba0eda8187067dab3317adf3393d7546602181a9a0470a6e6e4787",
+      "endByteExclusive": 1086292,
+      "excerptSha256": "8a7598803be4d9b821b62583f91b386a2be7bc28a5d892a016b4796d2774e66b",
+      "id": "ibn_rajab.taqrir_qawaid.openiti_rajab_shamela21730.q127.f003",
+      "lineSha256": "47bd98755c534c757938fc1c8758d429b7ba960ef6c37b91fb853a19a006fc2c",
+      "locator": "src:openiti-rajab-shamela21730/v01:p284#q127.f003",
+      "rawSha256": "ee4691bb871b18b74496c29e521cd237d1ebed558b0f6c064a610552c06f7abf",
+      "startByte": 1085559
+    },
+    {
+      "compactSha256": "b84b09e999059dd8e04ec3cb6f195519f523a01d6e049c259721ed770603fd2c",
+      "endByteExclusive": 1090346,
+      "excerptSha256": "e9a42a3769a98bc172f8d0e2255b94b2f0afd1cd8d73d5643ba0c5503a22c848",
+      "id": "ibn_rajab.taqrir_qawaid.openiti_rajab_shamela21730.q127.f004",
+      "lineSha256": "bb8b301d0fade52dabd4ff21ad95563be1a8a9f334ac29bd9912ea4b8845c4ec",
+      "locator": "src:openiti-rajab-shamela21730/v01:p284#q127.f004",
+      "rawSha256": "0bd1cc85f4cbb110f758b3384e90f8bf4718b53864697bbe602b6ee4cba533fd",
+      "startByte": 1089609
+    },
+    {
+      "compactSha256": "2469704c276c299a5bc0efbc2a6d6ded1c6b64161a89774976a9536bba66e8d4",
+      "endByteExclusive": 1094991,
+      "excerptSha256": "a655da6d881c05f13fe78ab78b18856f72618deb02ce12d976ad60d899aae3cc",
+      "id": "ibn_rajab.taqrir_qawaid.openiti_rajab_shamela21730.q127.f005",
+      "lineSha256": "8993cac053a5e24a05ede54b4a926fd9be5fc097c944bb6a262028f4c1d05b41",
+      "locator": "src:openiti-rajab-shamela21730/v01:p284#q127.f005",
+      "rawSha256": "e95a80d05b8436b2abb8f0ae747ed20e03e717a523e30f0b65dfad1183852af7",
+      "startByte": 1094769
+    },
+    {
+      "compactSha256": "3afde51bc406febdd05d55de63f542dd8bd4f914f0ccb597c0c9453d8434f60f",
+      "endByteExclusive": 1095398,
+      "excerptSha256": "491ccc1c712a036b24fe042c381cfe1abaf0eb998f08c3c3b27446fcd4bf5b0f",
+      "id": "ibn_rajab.taqrir_qawaid.openiti_rajab_shamela21730.q127.f006",
+      "lineSha256": "5020d7cf6ac3ea5ad890728cd29c97cc14ba2a6c3c98d817c31ad840bb8aea22",
+      "locator": "src:openiti-rajab-shamela21730/v01:p284#q127.f006",
+      "rawSha256": "da6df020d9c57b17806479e14437e01fc73968793445be3ed97361afcb2a8770",
+      "startByte": 1095006
+    },
+    {
+      "compactSha256": "a7eebf93a8470d0c9096a5349f22d7a012c54a3143facbc221ff872204176382",
+      "endByteExclusive": 1095745,
+      "excerptSha256": "bcdb98b60d250e16c7e5f0f9a069df8e52f729138b168c135ea9366ae84ce45b",
+      "id": "ibn_rajab.taqrir_qawaid.openiti_rajab_shamela21730.q127.f007",
+      "lineSha256": "cfdb0dd0061de5e34e323e65c758a5e4cf5728b2726ead3c6c466cdbc7cf3c0e",
+      "locator": "src:openiti-rajab-shamela21730/v01:p284#q127.f007",
+      "rawSha256": "e79955b6e0e0f32d819a732f29e4288dcf46d963041df3ea3859d5eff0db9eb5",
+      "startByte": 1095413
+    },
+    {
+      "compactSha256": "30f59a040a983eb7bfe187f638b6ad2265f715ebfc8e56a0b885dc88e72f43dc",
+      "endByteExclusive": 1096491,
+      "excerptSha256": "a48aca25818feebcbba86e5865bb04c3e3bdc4e5b834823c22d29aa2bfc06f44",
+      "id": "ibn_rajab.taqrir_qawaid.openiti_rajab_shamela21730.q127.f008",
+      "lineSha256": "cd0ee4a6bd4f42b76ce20ecabd6217d52e22ea82f455eade3b3b1323e38c1cd3",
+      "locator": "src:openiti-rajab-shamela21730/v01:p284#q127.f008",
+      "rawSha256": "dfb50ccf0eba153f82bc8d754643505e6bf39308f535f41b33d72c77ffdfecd0",
+      "startByte": 1095760
+    }
+  ],
+  "releaseAuthorized": false,
+  "work": "ibn_rajab.taqrir_qawaid"
+}
