@@ -80,8 +80,8 @@ def projection_controls(packet, witness, log):
             continue
         raise ValueError("Accepted modified projection: " + field)
     projection.audit(log)
-    for bad in (log + log, log.split(b"\\n", 1)[1], log.replace(b"pinned_sound", b"pinned_iff"),
-                b"'Hanbali.CorpusBound.project_iff' depends on axioms: [sorryAx]\\n" + log.split(b"\\n", 1)[1]):
+    for bad in (log + log, log.split(b"\n", 1)[1], log.replace(b"pinned_sound", b"pinned_iff"),
+                b"'Hanbali.CorpusBound.project_iff' depends on axioms: [sorryAx]\n" + log.split(b"\n", 1)[1]):
         try:
             projection.audit(bad)
         except ValueError:
