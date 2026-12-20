@@ -62,6 +62,12 @@ jobs:
           sha256sum "$out"/{Q127.lean,lean.log,worker-output/q127.json}
       - uses: actions/checkout@v4
         with:
+          repository: larsbx/hanbali-formal-kernel
+          ref: c73899225dca4ec35b4cb03d350786a784b4dc36
+          path: kernel
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
           repository: larsbx/hanbali-textual-corpus
           ref: f6a49d96831903d93565dd9895d2079e92872bbe
           path: corpus
@@ -78,6 +84,7 @@ jobs:
           export PATH="$HOME/.elan/bin:$PATH"
           python3 scripts/model_q127.py build/q127 domain upstream
           python3 scripts/project_q127.py build/q127 domain corpus
+          python3 scripts/kernel_review.py build/q127 kernel upstream
       - uses: actions/upload-artifact@v4
         with:
           name: q127-partial
@@ -97,6 +104,12 @@ jobs:
           repository: larsbx/usul-al-fiqh-deontic-circuits
           ref: 6df5be0b5d12bd36a0696a9052fc90b9b08e28e9
           path: upstream
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: larsbx/hanbali-formal-kernel
+          ref: c73899225dca4ec35b4cb03d350786a784b4dc36
+          path: kernel
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
@@ -124,6 +137,7 @@ jobs:
           export PATH="$HOME/.elan/bin:$PATH"
           python3 scripts/model_q127.py build/q127 domain upstream
           python3 scripts/project_q127.py build/q127 domain corpus
+          python3 scripts/kernel_review.py build/q127 kernel upstream
       - uses: actions/download-artifact@v4
         with:
           name: q127-partial

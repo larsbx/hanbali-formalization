@@ -5,6 +5,7 @@ import json
 import sys
 from pathlib import Path
 
+import kernel_review
 import project_q127 as projection
 from model_q127 import advance, audit, read, require, sha
 
@@ -92,7 +93,7 @@ def projection_controls(packet, witness, log):
 def run(fresh, producer, upstream):
     # Reconstruct locally before reading the other job's files. Never execute those files.
     files = ["reports.json", "alpha-review-packet.json", "Q127Trace.lean", "trace.log",
-             "Q127.lean", "Q127Corpus.lean", "corpus.log"] + ["worker-output/" + p.name for p in (fresh / "worker-output").iterdir()]
+             "Q127.lean", "Q127Corpus.lean", "corpus.log", "kernel.log", "review.log"] + ["worker-output/" + p.name for p in (fresh / "worker-output").iterdir()]
     hashes = {}
     for path in sorted(files):
         raw = (fresh / path).read_bytes()
@@ -107,6 +108,7 @@ def run(fresh, producer, upstream):
     # Preserve the exact compared packet before advancing the planner.
     for path in ("reports.json", "alpha-review-packet.json"):
         (fresh / ("before-replay-" + path)).write_bytes((fresh / path).read_bytes())
+    kernel_review.replay(fresh, hashes)
     advance(fresh, "replay", {"compared": hashes, "cases": 9, "negativeControls": 11,
                               "scope": "Separate runner, same generator; independent fixture oracle only."})
 
@@ -134,6 +136,31 @@ def run(fresh, producer, upstream):
                 and all(item[k] == row[k] for k in ("locator", "startByte", "endByteExclusive", "rawSha256")),
                 "Corpus output mismatch")
     print("HB-F02: 10 integrated excerpt identities checked; zero SourceRefs")
+
+    # Require the planner's three exact replay receipts before even a partial join.
+    joined = []
+    for case, span in zip(packet["rows"], outputs[1:], strict=True):
+        require(case["id"] == span["recordId"] and case["locator"] == span["locator"], "Crossed case")
+        joined.append(dict(id=case["id"], locator=span["locator"], facts=case["facts"],
+                           alternatives=case["alternatives"], annotation=case["annotation"],
+                           fixtureExpected=case["fixtureExpected"], annotationDigest=case["annotationDigest"],
+                           rawSha256=span["rawSha256"], sourceRef=None, disposition="withheld"))
+    corpus_file = fresh / "worker-output/q127-corpus-integrate.json"
+    advance(fresh, "integrate", {
+        "corpusArtifactSha256": sha(corpus_file.read_bytes()),
+        "traceSourceSha256": hashes["Q127Trace.lean"], "traceLogSha256": hashes["trace.log"],
+        "rows": joined, "sourceCorrespondence": "unreviewed", "releaseAuthorized": False,
+        "review": "Not attempted: no numeric source bindings, actual registry or exception catalogue.",
+    })
+    bundle = read(fresh / "worker-output/q127-integrate.json")
+    require(set(bundle["dependencyReceipts"]) == {
+        "hanbali-qawaid-research:replay", "hanbali-textual-corpus:replay", "hanbali-formal-kernel:replay"
+    }, "Missing integration receipts")
+    oracle(bundle["evidence"], cases)
+    for row, frozen_span in zip(bundle["evidence"]["rows"], frozen["ranges"][1:], strict=True):
+        require(row["sourceRef"] is None and row["rawSha256"] == frozen_span["rawSha256"],
+                "Bad integrated source identity")
+    print("QAW-01: nine withheld outputs; four disputes; three replay receipts")
 
 
 if __name__ == "__main__":
