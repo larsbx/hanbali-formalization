@@ -62,6 +62,12 @@ jobs:
           sha256sum "$out"/{Q127.lean,lean.log,worker-output/q127.json}
       - uses: actions/checkout@v4
         with:
+          repository: larsbx/hanbali-textual-corpus
+          ref: f6a49d96831903d93565dd9895d2079e92872bbe
+          path: corpus
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
           repository: larsbx/hanbali-qawaid-research
           ref: 907f76dbd4ff60bfbb357de0868d515e68a69ee8
           path: domain
@@ -71,6 +77,7 @@ jobs:
           set -euo pipefail
           export PATH="$HOME/.elan/bin:$PATH"
           python3 scripts/model_q127.py build/q127 domain upstream
+          python3 scripts/project_q127.py build/q127 domain corpus
       - uses: actions/upload-artifact@v4
         with:
           name: q127-partial
@@ -93,6 +100,12 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
+          repository: larsbx/hanbali-textual-corpus
+          ref: f6a49d96831903d93565dd9895d2079e92872bbe
+          path: corpus
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
           repository: larsbx/hanbali-qawaid-research
           ref: 907f76dbd4ff60bfbb357de0868d515e68a69ee8
           path: domain
@@ -110,6 +123,7 @@ jobs:
           curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           export PATH="$HOME/.elan/bin:$PATH"
           python3 scripts/model_q127.py build/q127 domain upstream
+          python3 scripts/project_q127.py build/q127 domain corpus
       - uses: actions/download-artifact@v4
         with:
           name: q127-partial
