@@ -47,25 +47,25 @@ def audit(log):
                 "Unexpected receipt: " + line)
 
 
-def advance(out, stage, evidence):
+def advance(out, stage, evidence, *, track=TRACK, revision=DOMAIN, limitations=GAPS_HERE):
     root = out / "worker-output"
     reports = read(out / "reports.json")
     plan = make_plan(read(ROOT / "research-tracks.json"), read(ROOT / "upstream-lock.json"))
     before = evaluate(plan, reports, root)
-    job = TRACK + ":" + stage
+    job = track + ":" + stage
     require(job in before["readyJobs"], "Not ready: " + job)
     needs = next(j["requires"] for j in plan["jobs"] if j["id"] == job)
     deps = {r["jobId"]: r["receiptDigest"] for r in before["receipts"] if r["jobId"] in needs}
     rev = git(ROOT, "rev-parse", "HEAD")
-    name = "q127-" + stage + ".json"
+    name = ("q127-" if track == TRACK else "q127-corpus-") + stage + ".json"
     data = dict(jobId=job, dependencyReceipts=deps, planDigest=plan["planDigest"],
-                workerRevision=rev, domainRevision=DOMAIN, kernelRevision=KERNEL,
+                workerRevision=rev, domainRevision=revision, kernelRevision=KERNEL,
                 upstreamRevision=read(ROOT / "research-tracks.json")["upstream"]["revision"],
-                limitations=GAPS_HERE, releaseAuthorized=False, evidence=evidence)
+                limitations=limitations, releaseAuthorized=False, evidence=evidence)
     payload = (json.dumps(data, indent=2, sort_keys=True) + "\n").encode()
     (root / name).write_bytes(payload)
     reports["jobs"].append(dict(jobId=job, result="partial", revision=rev, artifact=name,
-                                dependencyReceipts=deps, limitations=GAPS_HERE, sha256=sha(payload)))
+                                dependencyReceipts=deps, limitations=limitations, sha256=sha(payload)))
     packet = evaluate(plan, reports, root)
     require(not packet["releaseAuthorized"], "Unexpected release")
     for key, value in (("reports", reports), ("alpha-review-packet", packet)):

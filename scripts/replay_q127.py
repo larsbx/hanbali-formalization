@@ -5,6 +5,7 @@ import json
 import sys
 from pathlib import Path
 
+import project_q127 as projection
 from model_q127 import advance, audit, read, require, sha
 
 # Literal, ordered inventory from the pinned candidate annotations, not extracted outputs.
@@ -63,10 +64,35 @@ def controls(packet, cases, log):
         raise ValueError("Bad proof log accepted")
 
 
+def projection_controls(packet, witness, log):
+    frozen = read(projection.ROOT / "evidence/q127-witness.json")
+    projection.check_inputs(frozen, witness, packet)
+    changes = {
+        "startByte": 1083304, "endByteExclusive": 1084036, "rawSha256": "a" * 64,
+        "excerptSha256": "b" * 64, "locator": "wrong", "lineSha256": "c" * 64,
+    }
+    for field, value in changes.items():
+        bad = copy.deepcopy(witness)
+        bad["ranges"][0][field] = value
+        try:
+            projection.check_inputs(frozen, bad, packet)
+        except ValueError:
+            continue
+        raise ValueError("Accepted modified projection: " + field)
+    projection.audit(log)
+    for bad in (log + log, log.split(b"\n", 1)[1], log.replace(b"pinned_sound", b"pinned_iff"),
+                b"'Hanbali.CorpusBound.project_iff' depends on axioms: [sorryAx]\n" + log.split(b"\n", 1)[1]):
+        try:
+            projection.audit(bad)
+        except ValueError:
+            continue
+        raise ValueError("Accepted invalid projection log")
+
+
 def run(fresh, producer, upstream):
     # Reconstruct locally before reading the other job's files. Never execute those files.
     files = ["reports.json", "alpha-review-packet.json", "Q127Trace.lean", "trace.log",
-             "Q127.lean"] + ["worker-output/" + p.name for p in (fresh / "worker-output").iterdir()]
+             "Q127.lean", "Q127Corpus.lean", "corpus.log"] + ["worker-output/" + p.name for p in (fresh / "worker-output").iterdir()]
     hashes = {}
     for path in sorted(files):
         raw = (fresh / path).read_bytes()
@@ -77,11 +103,37 @@ def run(fresh, producer, upstream):
     require(sha(witness) == packet["witnessArtifactSha256"], "Wrong witness dependency")
     cases = read(upstream / "corpus/takhrij/rajab_m8_q127_furu.json")["cases"]
     controls(packet, cases, (fresh / "trace.log").read_bytes())
+    projection_controls(packet, json.loads(witness)["evidence"], (fresh / "corpus.log").read_bytes())
     # Preserve the exact compared packet before advancing the planner.
     for path in ("reports.json", "alpha-review-packet.json"):
         (fresh / ("before-replay-" + path)).write_bytes((fresh / path).read_bytes())
     advance(fresh, "replay", {"compared": hashes, "cases": 9, "negativeControls": 11,
                               "scope": "Separate runner, same generator; independent fixture oracle only."})
+
+    projection.report(fresh, "replay", {"compared": hashes, "mutationControls": 10,
+                                        "scope": "Fresh runner; same Lean generator; separate raw slice oracle."})
+    # A small metadata-only output corpus, not a registry or Alpha assembly.
+    rows = json.loads(witness)["evidence"]["ranges"]
+    projection.report(fresh, "integrate", {
+        "rangeDigest": projection.FROZEN,
+        "outputs": [dict(recordId=row["id"], locator=row["locator"],
+                         startByte=row["startByte"], endByteExclusive=row["endByteExclusive"],
+                         rawSha256=row["rawSha256"], sourceRef=None, disposition="withheld")
+                    for row in rows],
+        "reason": "Unreviewed digital transcript; empty numeric binding table.",
+        "proofInput": hashes["Q127Corpus.lean"], "proofLog": hashes["corpus.log"],
+    })
+
+    integrated = read(fresh / "worker-output/q127-corpus-integrate.json")
+    outputs = integrated["evidence"]["outputs"]
+    frozen = read(projection.ROOT / "evidence/q127-witness.json")
+    require(not integrated["releaseAuthorized"] and len(outputs) == 10, "Integration scope")
+    for row, item in zip(frozen["ranges"], outputs, strict=True):
+        require(item["recordId"] == row["id"] and item["sourceRef"] is None
+                and item["disposition"] == "withheld"
+                and all(item[k] == row[k] for k in ("locator", "startByte", "endByteExclusive", "rawSha256")),
+                "Corpus output mismatch")
+    print("HB-F02: 10 integrated excerpt identities checked; zero SourceRefs")
 
 
 if __name__ == "__main__":
