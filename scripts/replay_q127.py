@@ -73,6 +73,8 @@ def run(fresh, producer, upstream):
         require(raw == (producer / path).read_bytes(), "Fresh replay mismatch: " + path)
         hashes[path] = sha(raw)
     packet = read(fresh / "worker-output/q127.json")
+    witness = (fresh / "worker-output/q127-witness.json").read_bytes()
+    require(sha(witness) == packet["witnessArtifactSha256"], "Wrong witness dependency")
     cases = read(upstream / "corpus/takhrij/rajab_m8_q127_furu.json")["cases"]
     controls(packet, cases, (fresh / "trace.log").read_bytes())
     # Preserve the exact compared packet before advancing the planner.
