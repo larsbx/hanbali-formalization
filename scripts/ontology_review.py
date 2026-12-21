@@ -1,5 +1,5 @@
 """HB-F03: cold replay the exact ontology and retain all unresolved candidates."""
-import copy
+import ontology_oracle
 import importlib.util
 import json
 import re
@@ -109,7 +109,20 @@ def prepare(out, ontology, upstream):
     return index
 
 
-def replay(out, index, hashes):
+def project_actions(index):
+    actions = []
+    for row in index["actions"]:
+        status = {"representable_candidate": "typed-candidate",
+                  "unresolved_roles": "unresolved-roles"}[row["status"]]
+        actions.append({"kindKey": row["kindKey"], "status": status,
+                        "roles": row["orderedRoles"], "sourceOccurrence": None,
+                        "disposition": "withheld"})
+    return {"actions": actions, "representable": 1, "withheld": 34,
+            "legacyAlternatives": {k: v for k, v in index["legacyCandidates"].items() if len(v) > 1},
+            "sourceCorrespondence": "unreviewed", "releaseAuthorized": False}
+
+
+def replay(out, index, hashes, upstream):
     log = (out / "ontology.log").read_bytes()
     audit(log)
     rejected_axiom = (b"'Hanbali.Ontology.project_iff' depends on axioms: [sorryAx]\n" +
@@ -123,25 +136,19 @@ def replay(out, index, hashes):
         raise ValueError("Accepted malformed ontology evidence")
     report(out, "replay", {"compared": hashes, "logMutations": 4, "canonicalCandidates": 34,
                            "independence": "Fresh runner and upstream build; same pinned generator."})
-    actions = []
-    for row in index["actions"]:
-        status = "typed-candidate" if row["status"] != "unresolved_roles" else "unresolved-roles"
-        actions.append({"kindKey": row["kindKey"], "status": status,
-                        "roles": row["orderedRoles"], "sourceOccurrence": None,
-                        "disposition": "withheld"})
-    report(out, "integrate", {"actions": actions, "representable": 1, "withheld": 34,
-                              "legacyAlternatives": {
-                                  key: candidates
-                                  for key, candidates in index["legacyCandidates"].items()
-                                  if len(candidates) > 1
-                              },
-                              "sourceCorrespondence": "unreviewed", "releaseAuthorized": False})
+    evidence = project_actions(index)
+    audit_result = ontology_oracle.controls(evidence, upstream)
+    report(out, "integrate", evidence)
     integrated = read(out / "worker-output/ontology-integrate.json")
+    ontology_oracle.check(integrated["evidence"], ontology_oracle.expected(upstream))
+    print("HB-F03 ACT-01 oracle:", json.dumps(audit_result, sort_keys=True))
     require(len(integrated["evidence"]["actions"]) == 34 and
             all(x["disposition"] == "withheld" and x["sourceOccurrence"] is None
                 for x in integrated["evidence"]["actions"]), "Ontology output promotion")
     # Kernel integration becomes ready only after both dependency replays.
     kernel_report(out, "integrate", {
+        "ontologyOutputAudit": audit_result,
+        "ontologyOutputSha256": sha((out / "worker-output/ontology-integrate.json").read_bytes()),
         "ontologyReceipt": integrated["dependencyReceipts"].get("hanbali-juristic-ontology:replay"),
         "adapter": "CheckedReview", "result": "conditional-only",
         "actualRegistry": None, "authorizedReviewers": [], "releaseAuthorized": False,

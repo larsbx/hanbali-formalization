@@ -118,7 +118,7 @@ def run(fresh, producer, upstream, ontology):
     # The exact ontology replay unlocks both its withheld integration and the
     # kernel's conditional-only integration after the kernel and corpus receipts.
     ontology_index = read(fresh / "ontology-index.json")
-    ontology_review.replay(fresh, ontology_index, hashes)
+    ontology_review.replay(fresh, ontology_index, hashes, upstream)
     # A small metadata-only output corpus, not a registry or Alpha assembly.
     rows = json.loads(witness)["evidence"]["ranges"]
     projection.report(fresh, "integrate", {
