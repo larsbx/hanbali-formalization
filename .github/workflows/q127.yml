@@ -62,6 +62,12 @@ jobs:
           sha256sum "$out"/{Q127.lean,lean.log,worker-output/q127.json}
       - uses: actions/checkout@v4
         with:
+          repository: larsbx/hanbali-juristic-ontology
+          ref: bf37a55ff06e4a300a8383fa4878541493aee018
+          path: ontology
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
           repository: larsbx/hanbali-formal-kernel
           ref: c73899225dca4ec35b4cb03d350786a784b4dc36
           path: kernel
@@ -85,6 +91,7 @@ jobs:
           python3 scripts/model_q127.py build/q127 domain upstream
           python3 scripts/project_q127.py build/q127 domain corpus
           python3 scripts/kernel_review.py build/q127 kernel upstream
+          python3 scripts/ontology_review.py build/q127 ontology upstream
       - uses: actions/upload-artifact@v4
         with:
           name: q127-partial
@@ -104,6 +111,12 @@ jobs:
           repository: larsbx/usul-al-fiqh-deontic-circuits
           ref: 6df5be0b5d12bd36a0696a9052fc90b9b08e28e9
           path: upstream
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: larsbx/hanbali-juristic-ontology
+          ref: bf37a55ff06e4a300a8383fa4878541493aee018
+          path: ontology
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
@@ -138,6 +151,7 @@ jobs:
           python3 scripts/model_q127.py build/q127 domain upstream
           python3 scripts/project_q127.py build/q127 domain corpus
           python3 scripts/kernel_review.py build/q127 kernel upstream
+          python3 scripts/ontology_review.py build/q127 ontology upstream
       - uses: actions/download-artifact@v4
         with:
           name: q127-partial
@@ -145,7 +159,7 @@ jobs:
       - name: Compare bytes, check literal inventory and refuse mutations
         run: |
           set -euo pipefail
-          python3 scripts/replay_q127.py build/q127 producer upstream
+          python3 scripts/replay_q127.py build/q127 producer upstream ontology
           python3 scripts/plan_alpha.py --reports build/q127/reports.json --artifacts build/q127/worker-output --out build/replanned
           python3 - <<'PY'
           import json, pathlib

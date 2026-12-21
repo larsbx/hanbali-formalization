@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 
 import kernel_review
+import ontology_review
 import project_q127 as projection
 from model_q127 import advance, audit, read, require, sha
 
@@ -90,10 +91,10 @@ def projection_controls(packet, witness, log):
         raise ValueError("Accepted invalid projection log")
 
 
-def run(fresh, producer, upstream):
+def run(fresh, producer, upstream, ontology):
     # Reconstruct locally before reading the other job's files. Never execute those files.
     files = ["reports.json", "alpha-review-packet.json", "Q127Trace.lean", "trace.log",
-             "Q127.lean", "Q127Corpus.lean", "corpus.log", "kernel.log", "review.log"] + ["worker-output/" + p.name for p in (fresh / "worker-output").iterdir()]
+             "Q127.lean", "Q127Corpus.lean", "corpus.log", "kernel.log", "review.log", "OntologyReplay.lean", "ontology.log", "ontology-index.json"] + ["worker-output/" + p.name for p in (fresh / "worker-output").iterdir()]
     hashes = {}
     for path in sorted(files):
         raw = (fresh / path).read_bytes()
@@ -114,6 +115,10 @@ def run(fresh, producer, upstream):
 
     projection.report(fresh, "replay", {"compared": hashes, "mutationControls": 10,
                                         "scope": "Fresh runner; same Lean generator; separate raw slice oracle."})
+    # The exact ontology replay unlocks both its withheld integration and the
+    # kernel's conditional-only integration after the kernel and corpus receipts.
+    ontology_index = read(fresh / "ontology-index.json")
+    ontology_review.replay(fresh, ontology_index, hashes)
     # A small metadata-only output corpus, not a registry or Alpha assembly.
     rows = json.loads(witness)["evidence"]["ranges"]
     projection.report(fresh, "integrate", {

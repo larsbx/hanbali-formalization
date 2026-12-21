@@ -58,7 +58,8 @@ def advance(out, stage, evidence, *, track=TRACK, revision=DOMAIN, limitations=G
     deps = {r["jobId"]: r["receiptDigest"] for r in before["receipts"] if r["jobId"] in needs}
     rev = git(ROOT, "rev-parse", "HEAD")
     prefixes = {TRACK: "q127-", "hanbali-textual-corpus": "q127-corpus-",
-                "hanbali-formal-kernel": "kernel-"}
+                "hanbali-formal-kernel": "kernel-",
+                "hanbali-juristic-ontology": "ontology-"}
     name = prefixes[track] + stage + ".json"
     data = dict(jobId=job, dependencyReceipts=deps, planDigest=plan["planDigest"],
                 workerRevision=rev, domainRevision=revision, kernelRevision=KERNEL,
