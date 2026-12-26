@@ -60,7 +60,8 @@ def advance(out, stage, evidence, *, track=TRACK, revision=DOMAIN, limitations=G
     prefixes = {TRACK: "q127-", "hanbali-textual-corpus": "q127-corpus-",
                 "hanbali-formal-kernel": "kernel-",
                 "hanbali-juristic-ontology": "ontology-",
-                "hanbali-faraid-research": "faraid-"}
+                "hanbali-faraid-research": "faraid-",
+                "hanbali-legal-inference": "inference-"}
     name = prefixes[track] + stage + ".json"
     data = dict(jobId=job, dependencyReceipts=deps, planDigest=plan["planDigest"],
                 workerRevision=rev, domainRevision=revision, kernelRevision=KERNEL,
