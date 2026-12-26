@@ -62,6 +62,12 @@ jobs:
           sha256sum "$out"/{Q127.lean,lean.log,worker-output/q127.json}
       - uses: actions/checkout@v4
         with:
+          repository: larsbx/hanbali-legal-inference
+          ref: d0ef4a4b05db02e367e8c30abb9f5e973c991dee
+          path: inference
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
           repository: larsbx/hanbali-faraid-research
           ref: c4ec91db935c46c219262e26907dbec11b587afe
           path: faraid
@@ -99,6 +105,7 @@ jobs:
           python3 scripts/kernel_review.py build/q127 kernel upstream
           python3 scripts/ontology_review.py build/q127 ontology upstream
           python3 scripts/faraid_review.py build/q127 faraid kernel upstream
+          python3 scripts/inference_review.py build/q127 inference upstream
       - uses: actions/upload-artifact@v4
         with:
           name: q127-partial
@@ -118,6 +125,12 @@ jobs:
           repository: larsbx/usul-al-fiqh-deontic-circuits
           ref: 6df5be0b5d12bd36a0696a9052fc90b9b08e28e9
           path: upstream
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: larsbx/hanbali-legal-inference
+          ref: d0ef4a4b05db02e367e8c30abb9f5e973c991dee
+          path: inference
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
@@ -166,6 +179,7 @@ jobs:
           python3 scripts/kernel_review.py build/q127 kernel upstream
           python3 scripts/ontology_review.py build/q127 ontology upstream
           python3 scripts/faraid_review.py build/q127 faraid kernel upstream
+          python3 scripts/inference_review.py build/q127 inference upstream
       - uses: actions/download-artifact@v4
         with:
           name: q127-partial
