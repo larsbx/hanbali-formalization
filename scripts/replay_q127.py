@@ -5,6 +5,7 @@ import json
 import sys
 from pathlib import Path
 
+import faraid_review
 import kernel_review
 import ontology_review
 import project_q127 as projection
@@ -94,7 +95,8 @@ def projection_controls(packet, witness, log):
 def run(fresh, producer, upstream, ontology):
     # Reconstruct locally before reading the other job's files. Never execute those files.
     files = ["reports.json", "alpha-review-packet.json", "Q127Trace.lean", "trace.log",
-             "Q127.lean", "Q127Corpus.lean", "corpus.log", "kernel.log", "review.log", "OntologyReplay.lean", "ontology.log", "ontology-index.json"] + ["worker-output/" + p.name for p in (fresh / "worker-output").iterdir()]
+             "Q127.lean", "Q127Corpus.lean", "corpus.log", "kernel.log", "review.log", "OntologyReplay.lean", "ontology.log", "ontology-index.json",
+             *faraid_review.FILES] + ["worker-output/" + p.name for p in (fresh / "worker-output").iterdir()]
     hashes = {}
     for path in sorted(files):
         raw = (fresh / path).read_bytes()
@@ -119,6 +121,7 @@ def run(fresh, producer, upstream, ontology):
     # kernel's conditional-only integration after the kernel and corpus receipts.
     ontology_index = read(fresh / "ontology-index.json")
     ontology_review.replay(fresh, ontology_index, hashes, upstream)
+    faraid_review.replay(fresh, hashes)
     # A small metadata-only output corpus, not a registry or Alpha assembly.
     rows = json.loads(witness)["evidence"]["ranges"]
     projection.report(fresh, "integrate", {
