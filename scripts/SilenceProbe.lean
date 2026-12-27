@@ -119,6 +119,8 @@ def trace : List String :=
   let i := fixture .ada .silent .silent
   let k := key .ada
   let wad := { k with questionCode := Judgment.encodeQuestion (.wadi .validity) }
+  let dupe := { i with passages := [⟨1, syntheticSource, .silent⟩, ⟨2, syntheticSource, .silent⟩] }
+  let dupeScope := { i.scopeReceipt with sources := [syntheticSource, syntheticSource] }
   let attacks := [
     assessInventory { k with scope := { k.scope with profileVersion := 2 } } i,
     assessInventory { k with scope := { k.scope with time := 99 } } i,
@@ -128,8 +130,7 @@ def trace : List String :=
     assessInventory k { i with passages := [] },
     assessInventory k { i with passages := [⟨1, syntheticSource, .silent⟩] },
     assessInventory k { i with coverage := { i.coverage with replayedExceptions := [] } },
-    assessInventory k { i with passages := [⟨1, syntheticSource, .silent⟩, ⟨2, syntheticSource, .silent⟩],
-                              scopeReceipt := { i.scopeReceipt with sources := [syntheticSource, syntheticSource] } },
+    assessInventory k { dupe with scopeReceipt := dupeScope },
     assessInventory k { i with passages := [⟨1, altSource, .silent⟩, ⟨2, syntheticSource, .silent⟩] }]
   (valid ++ attacks).map encode
 
