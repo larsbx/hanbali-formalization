@@ -62,6 +62,12 @@ jobs:
           sha256sum "$out"/{Q127.lean,lean.log,worker-output/q127.json}
       - uses: actions/checkout@v4
         with:
+          repository: larsbx/hanbali-muamalat-research
+          ref: 54e390562795792356da05d8c528edad4fd78509
+          path: muamalat
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
           repository: larsbx/hanbali-usul-al-fiqh-research
           ref: cc177b977b864f1fb11c20fead528b756ffcd75d
           path: usul
@@ -113,6 +119,7 @@ jobs:
           python3 scripts/faraid_review.py build/q127 faraid kernel upstream
           python3 scripts/inference_review.py build/q127 inference upstream
           python3 scripts/usul_review.py build/q127 usul upstream
+          python3 scripts/muamalat_review.py build/q127 muamalat upstream
       - uses: actions/upload-artifact@v4
         with:
           name: q127-partial
@@ -132,6 +139,12 @@ jobs:
           repository: larsbx/usul-al-fiqh-deontic-circuits
           ref: 6df5be0b5d12bd36a0696a9052fc90b9b08e28e9
           path: upstream
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: larsbx/hanbali-muamalat-research
+          ref: 54e390562795792356da05d8c528edad4fd78509
+          path: muamalat
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
@@ -194,6 +207,7 @@ jobs:
           python3 scripts/faraid_review.py build/q127 faraid kernel upstream
           python3 scripts/inference_review.py build/q127 inference upstream
           python3 scripts/usul_review.py build/q127 usul upstream
+          python3 scripts/muamalat_review.py build/q127 muamalat upstream
       - uses: actions/download-artifact@v4
         with:
           name: q127-partial

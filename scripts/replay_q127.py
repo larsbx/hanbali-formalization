@@ -8,6 +8,7 @@ from pathlib import Path
 import faraid_review
 import inference_review
 import kernel_review
+import muamalat_review
 import usul_review
 import ontology_review
 import project_q127 as projection
@@ -98,7 +99,7 @@ def run(fresh, producer, upstream, ontology):
     # Reconstruct locally before reading the other job's files. Never execute those files.
     files = ["reports.json", "alpha-review-packet.json", "Q127Trace.lean", "trace.log",
              "Q127.lean", "Q127Corpus.lean", "corpus.log", "kernel.log", "review.log", "OntologyReplay.lean", "ontology.log", "ontology-index.json",
-             *faraid_review.FILES, *inference_review.FILES, *usul_review.FILES] + ["worker-output/" + p.name for p in (fresh / "worker-output").iterdir()]
+             *faraid_review.FILES, *inference_review.FILES, *usul_review.FILES, *muamalat_review.FILES] + ["worker-output/" + p.name for p in (fresh / "worker-output").iterdir()]
     hashes = {}
     for path in sorted(files):
         raw = (fresh / path).read_bytes()
@@ -116,6 +117,7 @@ def run(fresh, producer, upstream, ontology):
     kernel_review.replay(fresh, hashes)
     inference_review.replay(fresh, hashes)
     usul_review.replay(fresh, hashes)
+    muamalat_review.replay(fresh, hashes)
     advance(fresh, "replay", {"compared": hashes, "cases": 9, "negativeControls": 11,
                               "scope": "Separate runner, same generator; independent fixture oracle only."})
 
