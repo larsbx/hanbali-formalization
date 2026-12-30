@@ -112,3 +112,26 @@ The controls exercise parallel initial work, partial evidence, failed work,
 missing/stale predecessors, forged/repeated reports, altered artifacts, path
 escape and a fully synthetic 68-job handoff that still cannot authorize release.
 The synthetic handoff is not evidence that the real research product is complete.
+
+## Scoped research freeze and output replay
+
+The candidate is a research replay package, not an executable ruling service.
+Its manifest binds the exact coordinator revision/tree and tracked file Git
+objects, the canonical IDA checkout, all eleven domain revisions, the
+provisional evidence directory, the withheld output corpus, and the deferred
+review docket. The corpus contains the 285 fixture and excerpt rows; the
+kernel's authority-free synthetic report is evidence rather than a ruling row.
+Primary text bytes remain at the pinned sources. The package does not claim
+source, edition or proposition authenticity.
+
+The producer and fresh proof jobs stay separate. The proof replay job seals
+the assembled package by digest. A third runner uses the exact checked-out
+scripts and independent producer artifacts to recompute the integrations and
+compare the serialized outputs and docket without running downloaded code.
+Final planner reports are external to the frozen manifest to avoid a digest
+cycle. The hosted workflow retains research artifact and receipt manifests;
+it does not publish an Alpha package or a release.
+
+No automated approval is possible. The authorization flag remains false even
+after successful output replay. The exact frozen candidate is reviewable only
+for the stated research scope; every tracked output stays withheld.

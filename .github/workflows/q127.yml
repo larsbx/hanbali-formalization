@@ -271,3 +271,45 @@ jobs:
           name: q127-partial-replay
           path: build/q127
           if-no-files-found: error
+
+      - name: Bind the scoped research package without publishing it
+        run: python3 scripts/freeze_alpha.py build/q127 build/seal
+      - uses: actions/upload-artifact@v4
+        with:
+          name: alpha-assembly-manifest
+          path: build/seal/manifest.json
+          if-no-files-found: error
+
+  output-replay:
+    needs: replay
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: larsbx/usul-al-fiqh-deontic-circuits
+          ref: 6df5be0b5d12bd36a0696a9052fc90b9b08e28e9
+          path: upstream
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: q127-partial
+          path: producer
+      - uses: actions/download-artifact@v4
+        with:
+          name: q127-partial-replay
+          path: combined
+      - uses: actions/download-artifact@v4
+        with:
+          name: alpha-assembly-manifest
+          path: seal
+      - name: Rebuild all integrated outputs and verify the frozen boundary
+        run: python3 scripts/replay_alpha.py combined producer upstream seal/manifest.json build/receipts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: alpha-research-replay-receipts
+          path: build/receipts
+          if-no-files-found: error
