@@ -62,6 +62,12 @@ jobs:
           sha256sum "$out"/{Q127.lean,lean.log,worker-output/q127.json}
       - uses: actions/checkout@v4
         with:
+          repository: larsbx/taymiyyan-logic-research
+          ref: a0018cfa99d5e7a45e64ef778cc2bef7c221cbc2
+          path: tay
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
           repository: larsbx/hanbali-tahrir-al-madhhab-research
           ref: 9fae0e99a9800e27fb7c36325a187bd9c0141fac
           path: tahrir
@@ -134,6 +140,7 @@ jobs:
           python3 scripts/muamalat_review.py build/q127 muamalat upstream
           python3 scripts/hadith_review.py build/q127 hadith upstream
           python3 scripts/tahrir_review.py build/q127 tahrir inference upstream
+          python3 scripts/tay_review.py build/q127 tay upstream
       - uses: actions/upload-artifact@v4
         with:
           name: q127-partial
@@ -153,6 +160,12 @@ jobs:
           repository: larsbx/usul-al-fiqh-deontic-circuits
           ref: 6df5be0b5d12bd36a0696a9052fc90b9b08e28e9
           path: upstream
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: larsbx/taymiyyan-logic-research
+          ref: a0018cfa99d5e7a45e64ef778cc2bef7c221cbc2
+          path: tay
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
@@ -236,6 +249,7 @@ jobs:
           python3 scripts/muamalat_review.py build/q127 muamalat upstream
           python3 scripts/hadith_review.py build/q127 hadith upstream
           python3 scripts/tahrir_review.py build/q127 tahrir inference upstream
+          python3 scripts/tay_review.py build/q127 tay upstream
       - uses: actions/download-artifact@v4
         with:
           name: q127-partial
