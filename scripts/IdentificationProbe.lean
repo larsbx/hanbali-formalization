@@ -4,17 +4,17 @@ namespace Hanbali.TaymiyyanLogic.Bounded
 open Usul.IDA Usul.Cat Usul.Schema Usul.Qiyas
 
 inductive Act where
-  | a | b | c
+  | firstCase | twinCase | lastCase
   deriving DecidableEq
 inductive Feature where
   | seenA | seenB | unreachable
   deriving DecidableEq
 
 def feature : Act → Feature
-  | .a | .b => .seenA
-  | .c => .seenB
+  | .firstCase | .twinCase => .seenA
+  | .lastCase => .seenB
 
-def carrier : List Act := [.a, .b, .c]
+def carrier : List Act := [.firstCase, .twinCase, .lastCase]
 
 theorem carrier_complete (a : Act) : a ∈ carrier := by cases a <;> decide
 
@@ -100,9 +100,9 @@ def h1 : Feature → Bool
   | .unreachable => false
 
 -- Two explicit fitting functions on the reachable cases (no cardinality claim).
-#guard decide (h0 (feature .a) = true ∧ h1 (feature .a) = true)
-#guard decide (h0 (feature .b) = true ∧ h1 (feature .b) = true)
-#guard decide (h0 (feature .c) ≠ h1 (feature .c))
+#guard decide (h0 (feature .firstCase) = true ∧ h1 (feature .firstCase) = true)
+#guard decide (h0 (feature .twinCase) = true ∧ h1 (feature .twinCase) = true)
+#guard decide (h0 (feature .lastCase) ≠ h1 (feature .lastCase))
 
 def encode : Result → String
   | .identified => "identified"
@@ -111,18 +111,18 @@ def encode : Result → String
   | .withheld => "withheld"
 
 def results : List String :=
-  let a := obs .a true
-  let b := obs .b true
-  let c := obs .c false
+  let a := obs .firstCase true
+  let b := obs .twinCase true
+  let c := obs .lastCase false
   let foreign := { key with scope := { key.scope with profileVersion := 2 } }
   [check key .certified [a,c], check key .certified [c,b,a],
    check key .certified [a,a,c], check key .certified [a,b],
-   check key .certified [a,obs .b false], check key .certified [a,obs .a false,c],
+   check key .certified [a,obs .twinCase false], check key .certified [a,obs .firstCase false,c],
    check key .certified [], check key .incomplete [a,c],
    check key .certified [{ a with key := foreign },c],
    check key .certified [{ a with row := { a.row with status := .contested } },c],
    check key .certified [{ a with row := { a.row with source := { source with passageEnd := 101 } } },c],
-   check key .certified [c], check key .certified [obs .a false,obs .c false]].map encode
+   check key .certified [c], check key .certified [obs .firstCase false,obs .lastCase false]].map encode
 
 #eval IO.println (String.intercalate ";" results)
 
