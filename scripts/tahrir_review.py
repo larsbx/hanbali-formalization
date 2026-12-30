@@ -135,6 +135,8 @@ def run(out, domain, inference, upstream):
     require(blob((inference / "HanbaliLegalInference.lean").read_bytes()) ==
             "c5e30c5a1873deed953c90a0d712cb0c42018643", "Precedence engine drift")
     # inference_review has already checked both exact dependencies of this build.
+    # Reconcile is not in its default Lean target's import closure.
+    subprocess.run(["lake", "build", "+Usul.Reconcile"], cwd=inference, check=True)
     raw = strict(inference, probe.resolve())
     (out / FILES[-1]).write_bytes(raw)
     rows = oracle(raw)
