@@ -58,7 +58,7 @@ def context(upstream):
         positions = {}
         for name in CONTEXT[Path(path).stem]:
             hits = [idx for idx, line in enumerate(raw.decode().splitlines(), 1)
-                    if re.match(r"^(?:def|theorem|structure) " + re.escape(name) + r"(?=\s|:|$)", line)]
+                    if re.match(r"^(?:def|theorem|structure|inductive) " + re.escape(name) + r"(?=\s|:|$)", line)]
             require(len(hits) == 1, "Drift: " + name)
             positions[name] = hits[0]
         data[path] = {"sha256": sha(raw), "blob": entry["blob"], "declarations": positions}
